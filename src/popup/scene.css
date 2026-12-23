@@ -1,0 +1,211 @@
+/* Popup's home screen, drawn live (see scene.ts). Inner sizes are in em: 1em is 10 points. */
+.popup-scene {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #111;
+  -webkit-font-smoothing: antialiased;
+}
+.popup-scene .ps-dev,
+.popup-scene .ps-scr,
+.popup-scene .ps-scr > *,
+.popup-scene .ps-btn {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.popup-scene .ps-dev {
+  will-change: transform, width;
+}
+.popup-scene .ps-scr {
+  overflow: hidden;
+  user-select: none;
+}
+.popup-scene .ps-scr > * {
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.popup-scene .ps-btn {
+  background: linear-gradient(90deg, #3a3b3d, #1b1b1c);
+  border-radius: 2px;
+}
+.popup-scene svg.ic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.popup-scene .ps-g {
+  white-space: nowrap;
+  font-size: 10px;
+}
+.popup-scene .ps-num {
+  font-variant-numeric: tabular-nums;
+}
+.popup-scene .ps-nl {
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+.popup-scene .ps-row {
+  display: flex;
+  align-items: center;
+  gap: 1.2em;
+}
+.popup-scene .ps-f {
+  flex: 1;
+  min-width: 0;
+}
+.popup-scene .ps-f p,
+.popup-scene .ps-sm {
+  font-size: 1.3em;
+  line-height: 1.4;
+  color: #67635f;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.popup-scene .ps-f h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  font-family: inherit;
+  font-size: 1.5em;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.popup-scene .ps-av {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 4em;
+  height: 4em;
+  border-radius: 50%;
+  background: #edf0fd;
+  color: #2340e8;
+}
+.popup-scene .ps-av b {
+  font-size: 1.4em;
+  font-weight: 700;
+}
+.popup-scene .ps-av svg {
+  width: 2em;
+  height: 2em;
+}
+.popup-scene .ps-new {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: 0.8em;
+  font-weight: 600;
+  color: #4c4843;
+}
+.popup-scene .ps-new::before {
+  content: "";
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+  background: #ff5a4e;
+}
+.popup-scene .ps-am {
+  text-align: right;
+}
+.popup-scene .ps-am b {
+  display: block;
+  font-size: 1.5em;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.popup-scene .ps-am i {
+  font-style: normal;
+  font-size: 1.3em;
+  line-height: 1.4;
+  color: #67635f;
+}
+.popup-scene .ps-am i.act {
+  color: #2340e8;
+  font-weight: 700;
+}
+.popup-scene .ps-id {
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 0.94em;
+}
+.popup-scene .ps-pill {
+  display: grid;
+  place-items: center;
+  height: 3.6em;
+  padding: 0 1.5em;
+  border-radius: 99px;
+  background: #2340e8;
+  color: #fff6e9;
+}
+.popup-scene .ps-pill b {
+  font-size: 1.4em;
+}
+.popup-scene .ps-tile h4 {
+  font-size: 1.4em;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #4c4843;
+}
+.popup-scene .ps-tile strong {
+  margin-right: 0.35em;
+  font-size: 2.2em;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+.popup-scene .ps-tile em {
+  font-style: normal;
+  font-size: 1.3em;
+  font-weight: 600;
+  color: #116932;
+}
+
+/* The handle on the phone's right edge. */
+.popup-grip {
+  position: absolute;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 132px;
+  border-radius: 28px;
+  cursor: ew-resize;
+  touch-action: none;
+  outline: none;
+}
+.popup-grip > span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 68px;
+  border-radius: 99px;
+  background: #2340e8;
+  color: #fff6e9;
+  box-shadow: 0 4px 14px rgba(20, 39, 153, 0.28);
+  transition: transform 0.2s;
+}
+.popup-grip > span svg {
+  width: 20px;
+  height: 20px;
+}
+.popup-grip:hover > span,
+.popup-grip[data-on="true"] > span {
+  transform: scale(1.08);
+}
+.popup-grip:focus-visible > span {
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 6px #2340e8;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .popup-grip[data-hint="true"] > span {
+    animation: popup-tug 1.1s 1.4s cubic-bezier(0.3, 0, 0.2, 1) 2;
+  }
+}
+@keyframes popup-tug {
+  0%,
+  100% {
+    transform: none;
+  }
+  45% {
+    transform: translateX(12px);
+  }
+}
