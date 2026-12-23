@@ -71,7 +71,7 @@ export function ContactCard({ onBack }: { onBack: () => void }) {
         </motion.div>
 
         <p className="mt-6 flex items-center justify-center gap-1.5 text-[15px] text-white/85">
-          Currently in:
+          Based in:
           <span className="rounded-[4px] bg-white/90 px-1 text-[10px] font-bold leading-[14px] text-[#2c2347]">
             {SITE.city.country.code}
           </span>
@@ -153,7 +153,7 @@ export function ContactCard({ onBack }: { onBack: () => void }) {
 
               <div className={CARD}>
                 <div className="px-5 pb-3 pt-4">
-                  <p className="text-[15px] text-white/90">currently in</p>
+                  <p className="text-[15px] text-white/90">based in</p>
                   <p className="text-[17px]">{SITE.city.name}, {SITE.city.country.name}</p>
                 </div>
                 <div className="relative mx-4 mb-4 aspect-[1092/510] overflow-hidden rounded-[16px]">
@@ -249,6 +249,7 @@ export function ContactCard({ onBack }: { onBack: () => void }) {
       </div>
 
       {/* The Phone app's tab bar, on Contacts. Decorative. */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[108px] bg-gradient-to-t from-[#0f0b1c] from-[35%] to-transparent" />
       <div aria-hidden className="absolute inset-x-[20px] bottom-[22px] flex h-[62px] items-center justify-around rounded-full bg-[rgba(30,24,50,0.72)] px-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),inset_0_0_0_1px_rgba(255,255,255,0.1)] backdrop-blur-xl">
         {TABS.map(({ label, icon }) => (
           <span

@@ -23,13 +23,10 @@ export function Intro({ onOpen }: { onOpen: (entry: AppEntry, source: string) =>
       transition={{ staggerChildren: 0.05, delayChildren: 0.08 }}
       className="flex flex-col gap-5 text-[15px] leading-[1.6]"
     >
-      <motion.p variants={item} className="text-foreground/65">
-        {SITE.about.tagline}
-      </motion.p>
-      <motion.h1 variants={item} className="text-balance text-[44px] font-medium leading-[1.05] tracking-[-0.03em]">
+      <motion.h1 variants={item} className="text-balance text-[clamp(40px,4vw,56px)] font-medium leading-[1.02] tracking-[-0.035em]">
         {SITE.intro.heading}
       </motion.h1>
-      <motion.p variants={item} className="text-[17px] text-foreground/80">
+      <motion.p variants={item} className="text-[19px] leading-[1.45] text-foreground/80">
         {SITE.intro.body}
       </motion.p>
       <motion.div variants={item} className="mt-3 flex flex-wrap items-center gap-2">
@@ -56,6 +53,9 @@ export function Intro({ onOpen }: { onOpen: (entry: AppEntry, source: string) =>
           About me
         </button>
       </motion.div>
+      <motion.p variants={item} className="mt-2 text-[14px] text-foreground/65">
+        {SITE.about.tagline}
+      </motion.p>
     </motion.div>
   );
 }

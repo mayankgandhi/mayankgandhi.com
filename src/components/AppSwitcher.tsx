@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 
-import { ABOUT, APPS, type AppEntry } from "../content/apps";
+import { ABOUT, APPS, isRole, type AppEntry } from "../content/apps";
 import { IconArt } from "./AppIcon";
 import { entryName } from "../content/site";
 
@@ -20,12 +20,15 @@ export function AppSwitcher({
       aria-label="Apps"
       className="flex items-center gap-1.5 rounded-full bg-foreground/[0.05] p-1.5 backdrop-blur-md"
     >
-      {[ABOUT, ...APPS].map((e) => {
+      {[ABOUT, ...APPS].map((e, i, all) => {
         const active = open?.id === e.id;
         const label = entryName(e);
+        // A little air between the three groups: me, things I made, places I worked.
+        const newGroup = i > 0 && (all[i - 1].id === "about" || isRole(e) !== isRole(all[i - 1]));
         return (
           <motion.button
             key={e.id}
+            style={newGroup ? { marginLeft: 10 } : undefined}
             type="button"
             aria-label={label}
             aria-current={active ? "page" : undefined}
