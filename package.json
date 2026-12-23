@@ -17,7 +17,6 @@
     "deploy": "npm run build && rm -rf dist/fonts && wrangler pages deploy dist --project-name mayankgandhi-com --branch main"
   },
   "dependencies": {
-    "@heroui/react": "^3.0.1",
     "@heroui/styles": "^3.0.1",
     "figma-squircle": "^1.1.0",
     "motion": "^14.0.0",

@@ -21,7 +21,7 @@ Reuse the code freely. Please replace all of the above with your own.
 
 ## Third parties
 
-- **iPhone 17 bezel** (`public/device/iphone-17-black.png`): Apple Inc.
+- **iPhone 17 bezel** (`public/device/iphone-17-black.webp`): Apple Inc.
   Apple product images are provided under Apple's own terms
   ([Apple Design Resources](https://developer.apple.com/design/resources/)) and
   are not relicensed here.
