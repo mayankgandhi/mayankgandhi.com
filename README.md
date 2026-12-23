@@ -2,7 +2,7 @@
 
 My site, as an iPhone. The home screen holds the things I've built and the places I've worked. Open one and the phone shows it, with the story beside it. Popup's iPhone app can be pulled wider until it becomes its web dashboard.
 
-Built on [Jon Willington's iPhone template](https://github.com/jonwillington/jonwill), used under its MIT licence. The phone, lock screen, Spotlight, menus and page layout are his. The content, the intro beside the phone, the key-facts rows, the static pages and the Popup screen that changes shape are mine.
+Built on [Jon Willington's iPhone template](https://github.com/jonwillington/jonwill), used under its MIT licence. The phone, lock screen, Spotlight, menus and page layout are his. The content, the intro beside the phone, the role cards, the home-screen widgets, the static pages and the Popup screen that changes shape are mine.
 
 ## Run it
 
@@ -29,6 +29,10 @@ Everything a visitor reads is in two files.
 Screenshots from the iOS Simulator are already the right shape. Resize them to 804×1748, put them in `public/screens/` and list them in the entry's `screens.light`, with one caption each. An entry with no screens shows its icon and tagline on the phone instead.
 
 Cashew's and Ticker's screens are cropped from their App Store screenshots, so the bottom of each one fades out. Replace them with full simulator captures when you have them.
+
+### A place you worked
+
+Give the entry a `facts` list with a `Role`, a `When`, and one or two rows whose value starts with a figure, such as `"40% less development time"`. The phone then shows a card with the role, the dates and the figures in large type, and the icon joins the Experience widget on the home screen.
 
 ### Add an app
 
