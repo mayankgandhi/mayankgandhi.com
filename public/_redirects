@@ -1,0 +1,12 @@
+# The apps' terms of use are Apple's standard licence, as their App Store pages say.
+/cashew/terms    https://www.apple.com/legal/internet-services/itunes/  302
+/cashew/terms/   https://www.apple.com/legal/internet-services/itunes/  302
+/ticker/terms    https://www.apple.com/legal/internet-services/itunes/  302
+/ticker/terms/   https://www.apple.com/legal/internet-services/itunes/  302
+/walnut/terms    https://www.apple.com/legal/internet-services/itunes/  302
+/walnut/terms/   https://www.apple.com/legal/internet-services/itunes/  302
+/onelist/terms   https://www.apple.com/legal/internet-services/itunes/  302
+/onelist/terms/  https://www.apple.com/legal/internet-services/itunes/  302
+# OneList has a privacy policy here but no page of its own.
+/onelist         /  302
+/onelist/        /  302
