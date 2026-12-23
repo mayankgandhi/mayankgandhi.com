@@ -1,5 +1,16 @@
+/* HeroUI's stylesheet, but only the parts this site uses (buttons, chips, links and the
+   theme's colour variables). Importing all of "@heroui/styles" ships every component it
+   has: about ten times the CSS. Add a component's file here if you start using it. */
+@layer theme, base, components, utilities;
 @import "tailwindcss";
-@import "@heroui/styles";
+@import "@heroui/styles/base" layer(base);
+@import "@heroui/styles/components/button.css" layer(components);
+@import "@heroui/styles/components/chip.css" layer(components);
+@import "@heroui/styles/components/link.css" layer(components);
+@import "@heroui/styles/themes/shared/theme.css";
+@import "@heroui/styles/themes/default/variables.css" layer(theme);
+@import "@heroui/styles/utilities";
+@import "@heroui/styles/variants";
 
 /* The page's typeface: PP Neue Montreal when its files are in public/fonts (git-ignored,
    see README), otherwise the system font. The phone always uses the system font, as iOS does. */

@@ -23,6 +23,8 @@ export const SITE = {
       "Before that I spent six years on iOS teams at Grab, Compass and Radius, including risk features at Grab that reached more than 10 million people.",
     ],
   },
+  /** The Experience widget on the home screen: one figure, and what it counts. */
+  experience: { figure: "6+ years", label: "building for Apple platforms" },
   /** The one-line summary link previews show (Open Graph, search results). */
   description:
     "Mayank Gandhi builds whole products on his own, across web, mobile and backend. This site is his iPhone: open an app to see the work.",

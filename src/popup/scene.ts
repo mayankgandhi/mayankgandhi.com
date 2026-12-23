@@ -338,7 +338,9 @@ export class PopupScene {
     const g = full > 1250 ? 40 : 28;
     const sb = 220;
     const vis = seg(BODY, q);
-    const side = seg([0.6, 0.92], q);
+    // The right-hand column needs room: a narrow window (a tablet) keeps one column.
+    const twoUp = full >= 1000;
+    const side = twoUp ? seg([0.6, 0.92], q) : 0;
     const mx = sb + g;
     const mw = Math.min(WW - mx - g, 1280);
     const rc = clamp((full - sb - 2 * g) * 0.32, 250, 315);
@@ -368,9 +370,9 @@ export class PopupScene {
     ORDERS.forEach((_, i) =>
       set(`o${i}`, [16, y + 206 + i * 70, PW - 32, 70], [mx + 16, c + 452 + i * 66, lw - 32, 66]),
     );
-    set("pay", [rx + 30, c + 88, rc, 78, 10, INK, WHITE, 16, 0], [rx, c + 88, rc, 78, 10, INK, WHITE, 16]);
+    set("pay", [rx + 30, c + 88, rc, 78, 10, INK, WHITE, 16, 0], [rx, c + 88, rc, 78, 10, INK, WHITE, 16, twoUp ? 1 : 0]);
     const sh = (rc - 32) * 0.594 + 90;
-    set("store", [rx + 30, c + 178, rc, sh, 10, INK, WHITE, 16, 0], [rx, c + 178, rc, sh, 10, INK, WHITE, 16, 1]);
+    set("store", [rx + 30, c + 178, rc, sh, 10, INK, WHITE, 16, 0], [rx, c + 178, rc, sh, 10, INK, WHITE, 16, twoUp ? 1 : 0]);
 
     set("chrome", [0, 0, PW, 42, 10, INK, "#F3EBDE", 0, 0], [0, 0, WW, 42, 10, INK, "#F3EBDE", 0, 1]);
     set("lights", [16, 15, 52, 12, 10, INK, CLEAR, 0, 0], [16, 15, 52, 12]);

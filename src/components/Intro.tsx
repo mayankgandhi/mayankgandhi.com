@@ -1,10 +1,9 @@
 import { motion } from "motion/react";
-import { buttonVariants } from "@heroui/react";
 
 import { ABOUT, ALL_ENTRIES, type AppEntry } from "../content/apps";
 import { SITE } from "../content/site";
 import { IconArt } from "./AppIcon";
-import { BIG_BUTTON, SECONDARY } from "./DetailPanel";
+import { BIG_BUTTON, SECONDARY, buttonVariants } from "./DetailPanel";
 
 const item = {
   hidden: { opacity: 0 },
@@ -27,7 +26,7 @@ export function Intro({ onOpen }: { onOpen: (entry: AppEntry, source: string) =>
       <motion.p variants={item} className="text-foreground/65">
         {SITE.about.tagline}
       </motion.p>
-      <motion.h1 variants={item} className="text-[44px] font-medium leading-[1.05] tracking-[-0.03em] 2xl:text-[52px]">
+      <motion.h1 variants={item} className="text-balance text-[44px] font-medium leading-[1.05] tracking-[-0.03em]">
         {SITE.intro.heading}
       </motion.h1>
       <motion.p variants={item} className="text-[17px] text-foreground/80">
