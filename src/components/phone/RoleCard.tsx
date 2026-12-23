@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 
-import type { AppEntry } from "../../content/apps";
+import { APPS, isRole, type AppEntry } from "../../content/apps";
 import { Squircle } from "../../lib/squircle";
 import { IconArt } from "../AppIcon";
 
@@ -10,10 +10,21 @@ function figure(value: string) {
   return m ? { number: m[1], label: m[2] } : null;
 }
 
+const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+
+/** "February 2023 to July 2025" → the two ends, counted in months. Null if it isn't written that way. */
+function span(entry: AppEntry) {
+  const when = entry.facts?.find((f) => f.label === "When")?.value ?? "";
+  const ends = [...when.matchAll(/([A-Za-z]+) (\d{4})/g)].map((m) => Number(m[2]) * 12 + MONTHS.indexOf(m[1].toLowerCase()));
+  return ends.length === 2 && ends.every((n) => !Number.isNaN(n)) ? { start: ends[0], end: ends[1] + 1 } : null;
+}
+
 /** Whether an entry has the facts to fill a card: a role, and at least one figure. */
 export function hasRoleCard(entry: AppEntry) {
+  if (entry.live || entry.screens || entry.browser) return false;
   const facts = entry.facts ?? [];
-  return facts.some((f) => f.label === "Role") && facts.some((f) => figure(f.value));
+  // A role has a Role and a When; a product I made has screens or its own splash instead.
+  return ["Role", "When"].every((l) => facts.some((f) => f.label === l)) && facts.some((f) => figure(f.value));
 }
 
 /**
@@ -78,9 +89,50 @@ export function RoleCard({ entry }: { entry: AppEntry }) {
               ))}
             </div>
 
+
+            <Timeline entry={entry} light={light} dim={dim} rule={rule} />
           </div>
         </Squircle>
       </motion.div>
+    </div>
+  );
+}
+
+/**
+ * Every role on one line of years, with this one filled in: where it sits in the whole
+ * stretch, and how long it lasted, without a sentence about either.
+ */
+function Timeline({ entry, light, dim, rule }: { entry: AppEntry; light: boolean; dim: string; rule: string }) {
+  const roles = APPS.filter(isRole).flatMap((e) => {
+    const s = span(e);
+    return s ? [{ id: e.id, name: e.name, ...s }] : [];
+  });
+  if (roles.length < 2 || !roles.some((r) => r.id === entry.id)) return null;
+  const from = Math.min(...roles.map((r) => r.start));
+  const to = Math.max(...roles.map((r) => r.end));
+  const pct = (n: number) => `${((n - from) / (to - from)) * 100}%`;
+  return (
+    <div aria-hidden>
+      <span className={`mt-[22px] block h-px w-full ${rule}`} />
+      <div className="relative mt-[18px] h-[6px]">
+        {roles.map((r) => {
+          const on = r.id === entry.id;
+          return (
+            <motion.span
+              key={r.id}
+              className={`absolute inset-y-0 rounded-full ${on ? (light ? "bg-neutral-900" : "bg-white") : light ? "bg-neutral-900/15" : "bg-white/25"}`}
+              style={{ left: pct(r.start), width: `calc(${pct(r.end)} - ${pct(r.start)} - 3px)`, transformOrigin: "0 50%" }}
+              initial={on ? { scaleX: 0 } : false}
+              animate={{ scaleX: 1 }}
+              transition={{ delay: 0.5, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            />
+          );
+        })}
+      </div>
+      <div className={`mt-[8px] flex justify-between text-[11px] font-medium tabular-nums ${dim}`}>
+        <span>{Math.floor(from / 12)}</span>
+        <span>{Math.floor((to - 1) / 12)}</span>
+      </div>
     </div>
   );
 }

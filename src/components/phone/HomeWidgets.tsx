@@ -53,9 +53,9 @@ function WidgetButton({
  */
 export function MeWidget({ onOpen, dark }: { onOpen: OpenFrom; dark: boolean }) {
   return (
-    <Slot label="Find My" width="100%">
+    <Slot label="About me" width="100%">
       <WidgetButton
-        label={`${SITE.name}, currently in ${SITE.city.name}`}
+        label={`About ${SITE.name}, based in ${SITE.city.name}`}
         onOpen={onOpen}
         height={WIDGET.medium.height}
       >
@@ -86,7 +86,7 @@ export function MeWidget({ onOpen, dark }: { onOpen: OpenFrom; dark: boolean }) 
             <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
               <path d="M21.7 2.3a1 1 0 0 0-1.1-.2L2.9 9.8a1 1 0 0 0 .1 1.9l7.6 1.7 1.7 7.6a1 1 0 0 0 1.9.1l7.7-17.7a1 1 0 0 0-.2-1.1Z" />
             </svg>
-            Currently in {SITE.city.name}
+            Based in {SITE.city.name}
           </span>
         </span>
         <span className="absolute bottom-[6px] right-[10px] text-[7px] text-white/70">© OpenStreetMap</span>

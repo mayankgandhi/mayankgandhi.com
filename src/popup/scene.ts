@@ -266,6 +266,8 @@ export class PopupScene {
     for (const n of ["top", "shop", "dom", "i1", "i2", "sl", "amt", "cnt", "spark"]) this.by[n].col = [0.2, 0.31];
 
     // Over everything: the home indicator, and the Dynamic Island, which becomes the address bar.
+    // On the web the page runs past the bottom of the window: fade it out rather than cut a row in half.
+    add("fade", "", "", [0, 1], [0.8, 1]).el.style.cssText += ";pointer-events:none;background:linear-gradient(to top,#fff6e9 12%,rgba(255,246,233,0))";
     add("home", "", "", [0, 0.4], [0, 0.2]);
     const island = add(
       "island",
@@ -374,6 +376,7 @@ export class PopupScene {
     const sh = (rc - 32) * 0.594 + 90;
     set("store", [rx + 30, c + 178, rc, sh, 10, INK, WHITE, 16, 0], [rx, c + 178, rc, sh, 10, INK, WHITE, 16, twoUp ? 1 : 0]);
 
+    set("fade", [0, PH - 64, PW, 64, 10, INK, undefined, 0, 0], [sb, WH - 64, WW - sb, 64, 10, INK, undefined, 0, 1]);
     set("chrome", [0, 0, PW, 42, 10, INK, "#F3EBDE", 0, 0], [0, 0, WW, 42, 10, INK, "#F3EBDE", 0, 1]);
     set("lights", [16, 15, 52, 12, 10, INK, CLEAR, 0, 0], [16, 15, 52, 12]);
     // The island sits where the real one does (see components/phone/constants.ts), then stretches into the address bar.

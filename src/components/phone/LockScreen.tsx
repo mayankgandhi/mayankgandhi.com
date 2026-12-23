@@ -20,17 +20,17 @@ function notifications(): Note[] {
   const popup = app("popup");
   const cashew = app("cashew");
   const notes: (Note | null)[] = [
-    { entry: ABOUT, title: SITE.name, body: SITE.about.tagline, when: "now" },
+    { entry: ABOUT, title: SITE.name, body: SITE.intro.notification, when: "now" },
     popup
       ? {
           entry: popup,
           title: "Popup",
-          body: "An iPhone app that opens out into its web dashboard. Tap to try it.",
+          body: "Billing at the stall and an online shop, for makers. Built solo. Tap to try it.",
           when: "now",
         }
       : null,
     cashew
-      ? { entry: cashew, title: "Cashew", body: "What do I owe, and when? On the App Store.", when: "now" }
+      ? { entry: cashew, title: "Cashew", body: "Every credit card bill and due date in one place. On the App Store.", when: "now" }
       : null,
   ];
   return notes.filter((n): n is Note => !!n);
@@ -184,7 +184,7 @@ export function LockScreen({
               <path d="M2 0h12a1 1 0 0 1 1 1v4c0 1.5-1 3-2.2 4.4L12 10.5V23a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V10.5l-.8-1.1C2 8 1 6.5 1 5V1a1 1 0 0 1 1-1Zm6 13a1.5 1.5 0 0 0-1.5 1.5v2a1.5 1.5 0 0 0 3 0v-2A1.5 1.5 0 0 0 8 13Z" />
             </svg>
           </QuickButton>
-          <span className="lock-hint text-[15px] font-medium tracking-[-0.2px]">Swipe up to open</span>
+          <span className="lock-hint text-[15px] font-medium tracking-[-0.2px]">{framed ? "Click to unlock" : "Swipe up to open"}</span>
           <QuickButton label="Camera" onPress={() => track("lock_screen_control", { control: "camera" })}>
             <svg width="24" height="19" viewBox="0 0 24 19" fill="currentColor" aria-hidden>
               <path d="M8.5 0h7l1.6 2.5H21a3 3 0 0 1 3 3V16a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V5.5a3 3 0 0 1 3-3h3.9L8.5 0ZM12 5.5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z" />

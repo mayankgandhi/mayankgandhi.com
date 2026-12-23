@@ -68,7 +68,7 @@ export function OgCard({ id }: { id: string }) {
               {SITE.about.tagline}
             </p>
             <div className="mt-10 flex gap-4">
-              {APPS.slice(0, 6).map((app) => (
+              {APPS.slice(0, 7).map((app) => (
                 <span key={app.id} className="size-[64px] [filter:drop-shadow(0_4px_10px_rgba(0,0,0,0.15))]">
                   <IconArt entry={app} size={64} />
                 </span>

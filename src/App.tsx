@@ -47,8 +47,9 @@ function useIsDesktop() {
  * Big windows get a larger phone (up to 1.45x, which the bezel image still covers at 2x),
  * as long as it leaves room for the panel.
  *
- * `text` is how much to enlarge the words beside it: on a big monitor the phone grows, and
- * 15px type next to it would look like a footnote.
+ * `text` scales the words beside it with the window: larger on a big monitor, where the
+ * phone grows and small type would look like a footnote, and smaller on a short laptop
+ * screen, so the longest page still fits without scrolling.
  */
 function useDeviceScale() {
   const fit = () => ({
@@ -56,7 +57,7 @@ function useDeviceScale() {
       0.5,
       Math.min(1.45, (window.innerHeight - 230) / DEVICE.height, (window.innerWidth * 0.36) / DEVICE.width),
     ),
-    text: Math.max(1, Math.min(1.5, window.innerHeight / 940, window.innerWidth / 1500)),
+    text: Math.max(0.76, Math.min(1.5, window.innerHeight / 900, window.innerWidth / 1400)),
   });
   const [size, setSize] = useState(fit);
   useEffect(() => {
@@ -234,7 +235,7 @@ export function App() {
     [open],
   );
   // In dark mode the page takes a deep tint of the app's colour instead of the colour itself.
-  const pageAccent = open ? (dark ? mix(open.accent, "#0e0e10", 0.82) : open.accent) : null;
+  const pageAccent = open ? (dark ? (open.accentDark ?? mix(open.accent, "#0e0e10", 0.82)) : open.accent) : null;
   const pageScheme = open ? (dark ? "dark" : (open.scheme ?? "dark")) : dark ? "dark" : "light";
 
   const phoneProps = {
@@ -271,11 +272,17 @@ export function App() {
           renderOpen={(entry) => (
             <div
               data-theme={dark ? "dark" : (entry.scheme ?? "dark")}
-              className="size-full overflow-y-auto px-5 pb-16 pt-14 text-foreground"
-              style={{ background: dark ? mix(entry.accent, "#0e0e10", 0.82) : entry.accent }}
+              className="relative size-full text-foreground"
+              style={{ background: dark ? (entry.accentDark ?? mix(entry.accent, "#0e0e10", 0.82)) : entry.accent }}
             >
+              {/* The way back stays put while the page scrolls under it. */}
+              <div className="absolute right-5 top-[max(14px,env(safe-area-inset-top))] z-10 rounded-full bg-background/70 shadow-[0_2px_10px_rgba(0,0,0,0.12)] backdrop-blur-md">
+                <CloseX onPress={() => close("close_button")} label={`Close ${entry.id === "about" ? "About" : entry.name}`} />
+              </div>
+              <div className="size-full overflow-y-auto px-5 pb-16 pt-14">
               <DetailContent
                 entry={entry}
+                closeButton={false}
                 live={live}
                 gallery={
                   entry.live === "popup" ? (
@@ -290,6 +297,7 @@ export function App() {
                   setDrawer(true);
                 }}
               />
+              </div>
             </div>
           )}
         />
@@ -361,7 +369,8 @@ export function App() {
           </div>
         </header>
 
-        <main className="flex min-h-0 flex-1 items-center justify-center gap-16 px-6 2xl:gap-20">
+        <main className="flex min-h-0 flex-1 items-center justify-center px-6">
+          <div className="flex items-stretch justify-center gap-16 2xl:gap-20">
           <motion.div
             layout
             // One curve for every move the phone makes (sliding aside for the panel, settling
@@ -443,7 +452,7 @@ export function App() {
                     exit={{ opacity: 0 }}
                     className="text-sm text-muted"
                   >
-                    {phoneLocked ? "Click the phone to unlock it." : "Tap an app. Press and hold for more."}
+                    {phoneLocked ? "" : "Click an app to open it. Hold one for more."}
                   </motion.p>
                 )}
               </AnimatePresence>
@@ -458,7 +467,7 @@ export function App() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: 20, transition: { duration: 0.15 } }}
                 transition={{ duration: 0.65, delay: 0.12, ease: PHONE_EASE }}
-                className="w-[min(440px,40vw)]"
+                className="w-[min(560px,42vw)] self-center pb-[72px]"
                 style={{ zoom: text }}
               >
                 <Intro onOpen={openEntry} />
@@ -473,14 +482,15 @@ export function App() {
                 // Eases in and stops dead: a spring here overshot and settled back, a visible wobble.
                 // Follows the phone out of the way: a beat behind it, on the same curve.
                 transition={{ duration: 0.65, delay: 0.12, ease: PHONE_EASE }}
-                className={`w-[min(440px,40vw)] transition-opacity duration-200 ${web ? "pointer-events-none !opacity-0" : ""} ${
+                className={`w-[min(460px,40vw)] self-start transition-opacity duration-200 ${web ? "pointer-events-none !opacity-0" : ""} ${
                   open.markets || open.network || open.destinations || open.compare
                     ? "2xl:w-[min(860px,50vw)]"
                     : open.hiring
                       ? "xl:w-[min(820px,54vw)]"
                       : ""
                 }`}
-                style={{ zoom: text }}
+                // Every app's title sits at the same height: a little below the top of the phone.
+                style={{ zoom: text, marginTop: (40 * scale) / text }}
               >
                 <DetailContent
                   entry={open}
@@ -497,6 +507,7 @@ export function App() {
               </motion.aside>
             )}
           </AnimatePresence>
+          </div>
         </main>
 
         <footer className="grid h-16 shrink-0 grid-cols-[1fr_auto_1fr] items-center px-6 text-sm">

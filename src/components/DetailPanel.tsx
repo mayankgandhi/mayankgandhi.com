@@ -43,6 +43,7 @@ export function DetailContent({
   gallery,
   onLive,
   hideFacts = false,
+  closeButton,
 }: {
   entry: AppEntry;
   live?: Live | null;
@@ -56,6 +57,8 @@ export function DetailContent({
   onLive?: () => void;
   /** Desktop, when the phone beside the panel is already showing these facts as a card. */
   hideFacts?: boolean;
+  /** Whether to draw the close button here. Defaults to `showClose`; phones pin their own so it never scrolls away. */
+  closeButton?: boolean;
 }) {
   const hasData = !!(entry.markets || entry.network || entry.destinations || entry.compare);
   // The hiring card is narrower than the data blocks, so it gets its column sooner (xl, not 2xl),
@@ -90,22 +93,16 @@ export function DetailContent({
           )}
           {/* The page's one main heading while an app is open. */}
           <h1
-            className={`font-medium leading-[1.05] tracking-[-0.03em] ${showClose ? "text-[26px]" : "text-[44px]"}`}
+            className={`font-medium leading-[1.02] tracking-[-0.03em] ${showClose ? "text-[28px]" : "text-[52px]"}`}
           >
             {entry.title ?? entryName(entry)}
           </h1>
           {entry.tagline && (
-            <p className={`text-foreground/65 ${showClose ? "mt-0.5" : "mt-2 text-[17px]"}`}>{entry.tagline}</p>
+            <p className={`text-balance text-foreground/80 ${showClose ? "mt-1 text-[16px] leading-[1.4]" : "mt-3 text-[20px] leading-[1.35]"}`}>{entry.tagline}</p>
           )}
         </div>
-        {showClose && <CloseX onPress={onClose} />}
+        {(closeButton ?? showClose) && <CloseX onPress={onClose} />}
       </motion.div>
-
-      {entry.tags.length > 0 && (
-        <motion.div variants={item} className={left}>
-          <Tags tags={entry.tags} />
-        </motion.div>
-      )}
 
       {gallery && (
         <motion.div variants={item} className={left}>
@@ -135,7 +132,10 @@ export function DetailContent({
         </motion.div>
       )}
       {/* The description: always when there's no data; beside it on wide screens. */}
-      <motion.div variants={item} className={`space-y-3 text-foreground/80 ${left} ${hasData ? "hidden 2xl:block" : ""}`}>
+      <motion.div
+        variants={item}
+        className={`max-w-[58ch] space-y-3 text-[16px] text-foreground/85 ${left} ${hasData ? "hidden 2xl:block" : ""}`}
+      >
         {entry.body.map((p, i) => (
           <p key={i}>
             <Rich text={p} />
@@ -147,15 +147,22 @@ export function DetailContent({
       {entry.facts && !hideFacts && (
         <motion.dl
           variants={item}
-          className={`grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-2.5 border-y border-foreground/10 py-4 ${left}`}
+          className={`grid grid-cols-[104px_minmax(0,1fr)] gap-x-4 gap-y-2.5 border-y border-foreground/10 py-4 ${left}`}
         >
           {entry.facts.map((f) => (
             <Fragment key={f.label}>
-              <dt className={`${EYEBROW} pt-[4px]`}>{f.label}</dt>
-              <dd className="text-foreground">{f.value}</dd>
+              <dt className="text-[14px] text-foreground/65">{f.label}</dt>
+              <dd className="font-medium text-foreground">{f.value}</dd>
             </Fragment>
           ))}
         </motion.dl>
+      )}
+
+      {/* What it's built with: one quiet line, not a row of badges. */}
+      {entry.tags.length > 0 && (
+        <motion.p variants={item} className={`text-[14px] leading-[1.5] text-foreground/65 ${left}`}>
+          {entry.tags.join(" · ")}
+        </motion.p>
       )}
 
       {/* Pages with a hiring card leave the link buttons off: the card has its own way in.
@@ -168,24 +175,26 @@ export function DetailContent({
               onClick={onLive}
               className={buttonVariants({ size: "lg", className: `${BIG_BUTTON} ${PRIMARY}` })}
             >
-              Open it out to the web
+              See the web dashboard
             </button>
           )}
           {/* An app on the App Store leads with Apple's badge; its other links are in the drawer. */}
           {entry.appStore ? (
             <AppStoreBadge href={entry.appStore} />
           ) : (
-            entry.links[0] && <LinkButton link={entry.links[0]} primary={!(entry.live && onLive)} />
+            entry.links[0] && !(entry.live && onLive) && (
+              <LinkButton link={entry.links[0]} primary={entry.links[0].href.startsWith("http")} />
+            )
           )}
           {entry.follow && <LinkButton link={entry.follow} />}
           {/* No longer story to tell: the rest of the links take the drawer's place. */}
-          {entry.article ? (
+          {entry.article || entry.highlights ? (
             <button
               type="button"
               onClick={onLearnMore}
               className={buttonVariants({ size: "lg", className: `${BIG_BUTTON} ${SECONDARY}` })}
             >
-              {entry.id === "about" ? "Experience" : "Learn more"}
+              {entry.id === "about" ? "Work history" : "Learn more"}
               <svg
                 width="15"
                 height="15"
@@ -201,6 +210,16 @@ export function DetailContent({
             </button>
           ) : (
             entry.links.slice(entry.appStore ? 0 : 1).map((link) => <LinkButton key={link.href} link={link} />)
+          )}
+          {entry.live && onLive && entry.links[0] && (
+            <a
+              href={local(entry.links[0].href)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1 w-full text-[15px] font-medium text-foreground/80 underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
+            >
+              {entry.links[0].label} <span aria-hidden>↗</span>
+            </a>
           )}
         </motion.div>
       )}

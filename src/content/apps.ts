@@ -21,10 +21,13 @@ export const ABOUT: AppEntry = {
   facts: [
     { label: "Based in", value: "Bengaluru, India" },
     { label: "Experience", value: `${SITE.experience.figure} ${SITE.experience.label}` },
+    { label: "At Radius", value: "40% less development time" },
+    { label: "At Compass", value: "$200K a year saved" },
+    { label: "At Grab", value: "$150K recovered; features reached 10M+ people" },
     { label: "Education", value: "B.S. Computer Science, University of Arizona, 2019" },
   ],
   highlights: [
-    "Popup: an iPhone app, a web dashboard and a backend, built solo",
+    "Popup: iPhone app, web dashboard, online shop and backend, built solo",
     "Cashew and Ticker are on the App Store",
     "$200K a year saved at Compass",
     "$150K recovered at Grab, on features that reached 10M+ people",
@@ -32,25 +35,31 @@ export const ABOUT: AppEntry = {
   ],
   article: [
     {
-      title: "Now",
+      title: "My products",
       body: [
-        "I design and ship my own products end to end, from the first commit to the App Store. [Popup](#popup) is the main one: a shop for makers who sell at a stall and online.",
-        "[Cashew](#cashew) and [Ticker](#ticker) are on the App Store. [Walnut](#walnut) is open source.",
+        "I design and build my own products, from the first line of code to release. The main one is [Popup](#popup), for makers who sell at a stall and online.",
+        "[Cashew](#cashew) and [Ticker](#ticker) are on the App Store. [Walnut](#walnut), a health app, isn't.",
       ],
     },
     {
-      title: "Before",
+      title: "Previous roles",
       body: [
         "[Radius](#radius), Senior iOS Engineer, February 2023 to July 2025. I set up one modular codebase for three apps, with a shared design system and networking layer. Development time fell by 40%.",
-        "[Compass](#compass), iOS Engineer II, July 2022 to January 2023. I led a Swift modernisation across a 35-engineer iOS team and moved it onto The Composable Architecture.",
+        "[Compass](#compass), iOS Engineer II, July 2022 to January 2023. I led a Swift modernisation across a 35-engineer iOS team and brought in The Composable Architecture.",
         "[Grab](#grab), iOS Engineer, January 2020 to July 2022. I built risk-management features that reached more than 10 million people.",
       ],
     },
     {
       title: "Toolkit",
       body: [
-        "Swift, SwiftUI, UIKit and Combine. The Composable Architecture, RIBs and Tuist modules. Core Data, SwiftData and Core ML. WidgetKit, MapKit and push notifications.",
-        "On Popup: Next.js, React and TypeScript on the web, and PostgreSQL with Deno edge functions behind it.",
+        "Web and backend, on Popup: Next.js, React and TypeScript, with PostgreSQL and Deno edge functions behind them.",
+        "iPhone: Swift, SwiftUI, UIKit and Combine. The Composable Architecture, RIBs and Tuist modules. Core Data, SwiftData and Core ML. WidgetKit, MapKit and push notifications.",
+      ],
+    },
+    {
+      title: "This site",
+      body: [
+        "The phone, its lock screen and its menus come from [Jon Willington's iPhone template](https://github.com/jonwillington/jonwill). The content, the role cards and the Popup screen that widens into a browser are mine. [The code is on GitHub](https://github.com/mayankgandhi/mayankgandhi.com).",
       ],
     },
   ],
@@ -75,51 +84,55 @@ export const APPS: AppEntry[] = [
     name: "Popup",
     icon: "/icons/popup.svg",
     accent: "#dee2fc",
+    accentDark: "#151a3d",
     scheme: "light",
     glow: "#2340e8",
-    tagline: "One stock, two shops: the stall and the website.",
+    tagline: "Sell at your stall and online, from one app.",
     tags: ["Swift 6", "SwiftUI", "Next.js 15", "TypeScript", "PostgreSQL", "Deno"],
     body: [
-      "A shop for independent makers in India who sell at a stall and online. The till, the storefront and the back office run on one system, so stock, orders and money agree everywhere.",
-      "I built all three parts: the iPhone app, the web dashboard and storefront, and the backend under both.",
+      "Shop software for independent makers in India who sell at a stall and online. Billing at the stall, the online shop and the back office run on one system. On the Pro plan the two share one stock, so a piece sold at the stall is gone from the website.",
+      "I built all of it: the iPhone app, the web dashboard, the online shop and the backend under them.",
     ],
     facts: [
       SOLO,
-      { label: "Since", value: "February 2026, now in beta" },
-      { label: "Backend", value: "About 250 SQL migrations and 60 edge functions" },
-      { label: "Tests", value: "1,800+ database tests gate every change" },
+      { label: "Started", value: "February 2026" },
+      { label: "Status", value: "Live on the web. The iPhone app isn't on the App Store yet" },
+      { label: "Price", value: "Free for 10 products. Pro is ₹599 a month" },
+      { label: "Tests", value: "1,800+ database tests run before any change ships" },
     ],
     highlights: [
-      "Three surfaces on one backend: iPhone app, web dashboard, storefront",
-      "Sell a piece at the stall and it's gone from the website",
-      "Buyers pay the seller directly by UPI, with 0% commission",
-      "1,800+ database tests gate every change",
+      "iPhone app, web dashboard and online shop, all on one backend",
+      "On Pro, one stock for both: sell a piece at the stall and it comes off the website",
+      "Buyers pay the seller's own UPI ID: 0% commission, and Popup never holds the money",
+      "About 250 SQL migrations, 60 edge functions and 1,800+ database tests",
     ],
     article: [
       {
         title: "What",
         body: [
-          "Popup is a commerce platform for independent retailers and pop-up sellers. It puts the point of sale, the online storefront and the back office in one system with a single source of truth.",
-          "It covers a browser till, Razorpay and UPI payments, settlement reconciliation, GST invoices, inventory and purchases, subscription billing, email and SMS, reviews and CSV import.",
+          "Popup is shop software for independent retailers and pop-up sellers. The till, the online shop and the back office are one system, so there is one record of everything.",
+          "It covers billing at the stall, an online shop behind one link, UPI and card payments, order approval and courier booking, GST invoices and inventory.",
         ],
       },
       {
         title: "Why",
         body: [
-          "Small sellers end up with one tool for the stall and another for the website, and the two never agree on stock. Popup keeps one stock for both shops: sell a piece in one place and it's gone from the other.",
+          "Small sellers often use one tool at the stall and another online, and the stock counts never match. Popup's Pro plan keeps one count: sell a piece in one place and it's gone from the other.",
         ],
       },
       {
         title: "How",
         body: [
           "Web: Next.js 15, React and TypeScript, with Tailwind, Radix and TanStack. iPhone: Swift 6 and SwiftUI, split into modules with Tuist. Backend: PostgreSQL with row-level security and Deno edge functions.",
-          "The database is the source of truth, so it carries the tests: more than 1,800 of them run before any change ships.",
-          "The iPhone and web home screens are drawn from the same feed. That is why, on this page, one can open out into the other.",
+          "Everything relies on the database, so that is what I test most: more than 1,800 tests run before any change ships.",
+          "The iPhone app and the web dashboard draw their home screens from the same feed, so the two always agree.",
         ],
       },
       {
         title: "Next",
-        body: ["Popup is in beta and free while it is. The iPhone app isn't on the App Store yet."],
+        body: [
+          "The iPhone app, for orders and products, is on its way to the App Store. Billing at the stall stays in the browser, so it works on any phone.",
+        ],
       },
     ],
     links: [{ label: "mypopup.shop", href: "https://mypopup.shop" }],
@@ -130,13 +143,14 @@ export const APPS: AppEntry[] = [
     name: "Cashew",
     icon: "/icons/cashew.png",
     accent: "#283f44",
+    accentDark: "#14272b",
     scheme: "dark",
     glow: "#f2b441",
-    tagline: "What do I owe, and when?",
+    tagline: "Every credit card bill and due date in one place.",
     tags: ["Swift", "Core Data", "CloudKit", "Combine", "WidgetKit", "Tuist"],
     body: [
-      "A credit card tracker for people with several cards. It keeps every card's bill day, due day and statement in one place, and reminds you before anything is due.",
-      "There's no bank login and no account. Your data stays on your device and in your own iCloud.",
+      "A credit card tracker for people with several cards. It shows each card's bill date, due date and statement in one place, and reminds you before you have to pay.",
+      "No bank login and no sign-up. Your data stays on your phone and in your own iCloud.",
     ],
     facts: [
       SOLO,
@@ -146,27 +160,27 @@ export const APPS: AppEntry[] = [
     ],
     highlights: [
       "Every card's balance, due date and statement in one place",
-      "Reminders for bill day, due day and overdue",
-      "Home and lock screen widgets",
-      "No bank login: nothing leaves your device and iCloud",
+      "Reminders when a bill arrives, when it's due and when it's late",
+      "Widgets for the home and lock screens",
+      "No bank login: your data stays on your phone and in your iCloud",
     ],
     article: [
       {
         title: "What",
         body: [
-          "Cashew tracks credit card bills. Add your cards once and it shows what's due, when, and what you've already paid, with monthly totals split by card.",
+          "Add your cards once. Cashew shows what's due, when, and what you've paid, with monthly totals for each card.",
         ],
       },
       {
         title: "Why",
         body: [
-          "Keeping track of several credit cards shouldn't mean several bank apps, or handing one app the keys to your accounts. Cashew asks for neither.",
+          "You shouldn't need several bank apps to track several cards, or have to give one app access to your accounts. With Cashew you don't.",
         ],
       },
       {
         title: "How",
         body: [
-          "The code is split into modules with Tuist. Data lives in Core Data and syncs through CloudKit, so it never touches a server of mine. Combine keeps the screens in step with the data, and WidgetKit puts the next due date on the home screen.",
+          "The code is split into modules with Tuist. Data is stored with Core Data and synced through iCloud (CloudKit), so it never reaches a server of mine. Combine updates the screens when data changes, and WidgetKit puts the next due date on the home screen.",
         ],
       },
     ],
@@ -176,10 +190,10 @@ export const APPS: AppEntry[] = [
       scheme: "light",
       light: ["/screens/cashew-1.jpg", "/screens/cashew-2.jpg", "/screens/cashew-3.jpg", "/screens/cashew-4.jpg"],
       captions: [
-        "One card: its bill day, due day and statements.",
-        "Every statement, with what's unpaid first.",
-        "Spending by month, split by card.",
-        "Reminders for bill day, due day and overdue.",
+        "One card: bill date, due date and statements.",
+        "All statements, unpaid ones first.",
+        "Monthly spending for each card.",
+        "Reminders when a bill arrives, when it's due and when it's late.",
       ],
     },
   },
@@ -188,24 +202,26 @@ export const APPS: AppEntry[] = [
     name: "Ticker",
     icon: "/icons/ticker.png",
     accent: "#fff3e4",
+    accentDark: "#2a1c10",
     scheme: "light",
     glow: "#f76d1f",
     tagline: "Alarms for the schedules the Clock app can't do.",
     tags: ["SwiftUI", "Widgets", "iOS 26"],
     body: [
       "An alarm app for people who swipe reminders away. Set an alarm for any rhythm, such as every four days, every other week or the 3rd of each month, and group them into collections like bills, medication and birthdays.",
-      "Your day is drawn on a clock face, so you see what's coming instead of reading a list.",
+      "Your day is shown on a clock face, so you can see what's coming at a glance.",
     ],
     facts: [
       SOLO,
-      { label: "Released", value: "November 2025, on the App Store" },
-      { label: "Needs", value: "iOS 26" },
+      { label: "Released", value: "October 2025, on the App Store" },
+      { label: "Price", value: "Free, with a Pro subscription" },
+      { label: "Needs", value: "iOS 26 or later" },
     ],
     highlights: [
-      "Your day mapped on an analogue clock face",
+      "Your day on a clock face",
       "Any rhythm: every 5 minutes, every 3 days, monthly on the 3rd",
       "Collections keep bills, medication and birthdays apart",
-      "Keeps ringing until you act",
+      "Rings until you deal with it",
     ],
     article: [
       {
@@ -231,8 +247,8 @@ export const APPS: AppEntry[] = [
       scheme: "light",
       light: ["/screens/ticker-1.jpg", "/screens/ticker-2.jpg", "/screens/ticker-3.jpg"],
       captions: [
-        "Today, drawn on a clock face.",
-        "Collections keep bills, medication and birthdays apart.",
+        "Today's alarms on a clock face.",
+        "Bills, medication and birthdays in separate collections.",
         "Any rhythm: hourly, every few days, every other week.",
       ],
     },
@@ -242,22 +258,20 @@ export const APPS: AppEntry[] = [
     name: "Walnut",
     icon: "/icons/walnut.png",
     accent: "#27376e",
+    accentDark: "#141c3d",
     scheme: "dark",
     tagline: "Medical records, prescriptions and reminders in one place.",
     tags: ["SwiftUI", "SwiftData", "Tuist"],
     body: [
       "A personal health app for staying on top of medication. It reads a prescription from a photo, sets the reminders and follow-ups, and keeps test results and health readings alongside.",
     ],
-    facts: [SOLO, { label: "Status", value: "Open source, not on the App Store" }],
+    facts: [SOLO, { label: "Status", value: "Not on the App Store" }],
     highlights: [
-      "Reads medication details from a photo of a prescription",
+      "Reads your medicines from a photo of a prescription",
       "Medication reminders and follow-up appointments",
       "Tracks blood pressure, blood sugar and weight over time",
     ],
-    links: [
-      { label: "Source on GitHub", href: "https://github.com/mayankgandhi/Walnut" },
-      { label: "Privacy policy", href: "/walnut/privacy-policy/" },
-    ],
+    links: [{ label: "Privacy policy", href: "/walnut/privacy-policy/" }],
   },
   {
     id: "radius",
@@ -265,9 +279,10 @@ export const APPS: AppEntry[] = [
     icon: "/icons/radius.png",
     // A shade deeper than the icon, so white text on it is easy to read.
     accent: "#213aa3",
+    accentDark: "#16235c",
     scheme: "dark",
-    tagline: "Senior iOS Engineer, 2023 to 2025.",
-    tags: ["Tuist", "DocuSign API", "MapKit", "Performance", "Mentorship"],
+    tagline: "Senior iOS Engineer, 2023 to 2025",
+    tags: ["Swift", "Tuist", "DocuSign API", "MapKit"],
     body: [
       "Radius is a brokerage and community for real estate agents. I set up one modular codebase for its three iPhone apps, with a shared design system and networking layer.",
     ],
@@ -275,7 +290,7 @@ export const APPS: AppEntry[] = [
       { label: "Role", value: "Senior iOS Engineer" },
       { label: "When", value: "February 2023 to July 2025" },
       { label: "Result", value: "40% less development time" },
-      { label: "Scale", value: "2M+ listings" },
+      { label: "Product", value: "2M+ listings" },
     ],
     links: [{ label: "radiusagent.com", href: "https://www.radiusagent.com" }],
   },
@@ -285,10 +300,10 @@ export const APPS: AppEntry[] = [
     icon: "/icons/compass.png",
     accent: "#111111",
     scheme: "dark",
-    tagline: "iOS Engineer II, 2022 to 2023.",
-    tags: ["TCA", "Core ML", "Swift", "Architecture"],
+    tagline: "iOS Engineer II, 2022 to 2023",
+    tags: ["Swift", "TCA", "Core ML"],
     body: [
-      "Compass is a real estate company. I led a Swift modernisation across its 35-engineer iOS team, moving it onto The Composable Architecture so every screen manages state the same way.",
+      "Compass is a real estate company. I led a Swift modernisation across its 35-engineer iOS team, bringing in The Composable Architecture to standardise how state is managed.",
     ],
     facts: [
       { label: "Role", value: "iOS Engineer II" },
@@ -303,12 +318,13 @@ export const APPS: AppEntry[] = [
     name: "Grab",
     icon: "/icons/grab.png",
     accent: "#e2f5e9",
+    accentDark: "#0c2618",
     scheme: "light",
     glow: "#00b14f",
-    tagline: "iOS Engineer, 2020 to 2022.",
-    tags: ["RIBs", "Risk", "Scale", "Documentation"],
+    tagline: "iOS Engineer, 2020 to 2022",
+    tags: ["Swift", "RIBs", "Risk"],
     body: [
-      "Grab is Southeast Asia's everyday app for rides, food and payments. I designed and shipped risk-management features inside its large RIBs codebase, and wrote engineering documentation for the teams around it.",
+      "Grab is an app for rides, food and payments across Southeast Asia. I designed and shipped risk-management features inside its large RIBs codebase.",
     ],
     facts: [
       { label: "Role", value: "iOS Engineer" },

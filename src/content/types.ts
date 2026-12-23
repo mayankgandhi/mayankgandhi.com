@@ -43,6 +43,8 @@ export type AppEntry = {
   icon: string | null;
   /** Background colour for the splash screen and the page when open. */
   accent: string;
+  /** The page colour in dark mode. Without one, `accent` is darkened, which can turn muddy. */
+  accentDark?: string;
   /** Whether `accent` needs light text (dark) or dark text (light). Defaults to dark. */
   scheme?: "dark" | "light";
   /** Optional colour for the light behind the phone, e.g. the icon's mark. */

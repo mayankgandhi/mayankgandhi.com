@@ -152,8 +152,8 @@ export type PopupMorphHandle = {
 };
 
 const CAPTION = {
-  phone: "Drag the phone's edge to open it out to the web.",
-  web: "Same home, wider page: the four tabs became the sidebar, and everything under More got its own row. The shop is a sample; the layout is Popup's own.",
+  phone: "A sample shop. Drag the blue handle to see the web dashboard.",
+  web: "Popup's web dashboard, with a sample shop. The iPhone's four tabs became the sidebar. I built this, the iPhone app and the backend under both.",
 };
 
 /**
@@ -494,6 +494,9 @@ export function PopupInline() {
 
   return (
     <section aria-label="Popup, live" className="max-w-[430px]">
+      <p className="mb-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-foreground/65">
+        Live demo · sample shop, not real sales
+      </p>
       <div
         ref={host}
         role="img"
@@ -504,8 +507,8 @@ export function PopupInline() {
         <Switch web={web} onChange={change} />
         <p aria-live="polite" className="min-h-[2.6em] text-[13px] leading-snug text-foreground/65">
           {web
-            ? "Swipe across it. The four tabs became the sidebar, and everything under More got its own row."
-            : "The iPhone app. Switch to Web and the same screen opens out. The shop is a sample."}
+            ? "Popup's web dashboard. Swipe across it. I built this, the iPhone app and the backend under both."
+            : "Popup's iPhone app, with a sample shop. Switch to Web and the same screen opens out."}
         </p>
       </div>
     </section>

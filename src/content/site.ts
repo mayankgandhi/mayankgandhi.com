@@ -11,7 +11,9 @@ export const SITE = {
   /** What the page says before any app is open: the pitch, in one breath. */
   intro: {
     heading: "I build whole products on my own.",
-    body: "Web, mobile and backend. This page is my phone: open an app to see what I built and how.",
+    body: "Web, iPhone and backend. This page is my phone: open an app to see what I built and how.",
+    /** The same pitch as the first notification on the lock screen, which is all a phone visitor sees at first. */
+    notification: "I build whole products on my own: web, iPhone and backend.",
     /** The app the main button opens. */
     start: "popup",
   },
@@ -19,8 +21,8 @@ export const SITE = {
   about: {
     tagline: "Builder. Previously iOS at Grab, Compass and Radius.",
     body: [
-      "I build whole products on my own, across web, mobile and backend. The largest is Popup: an iPhone app, a web dashboard and the backend under both.",
-      "Before that I spent six years on iOS teams at Grab, Compass and Radius, including risk features at Grab that reached more than 10 million people.",
+      "I build whole products on my own: web, iPhone and backend. The largest is Popup, which is an iPhone app, a web dashboard, an online shop and the backend under them.",
+      "From 2020 to 2025 I worked on iOS teams at Grab, Compass and Radius.",
     ],
   },
   /** The Experience widget on the home screen: one figure, and what it counts. */

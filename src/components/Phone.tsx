@@ -447,7 +447,7 @@ export function Phone({
               index={i}
               editing={editing}
               dragging={draggingId === entry.id}
-              badge={!seen.has(entry.id)}
+              badge={!seen.has(entry.id) && entry.id === SITE.intro.start}
               onOpen={handleOpen}
               onMenu={openMenu}
               onRemove={askRemove}
