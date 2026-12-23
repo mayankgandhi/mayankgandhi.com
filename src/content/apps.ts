@@ -20,7 +20,7 @@ export const ABOUT: AppEntry = {
   body: SITE.about.body,
   facts: [
     { label: "Based in", value: "Bengaluru, India" },
-    { label: "Experience", value: "6+ years building for Apple platforms" },
+    { label: "Experience", value: `${SITE.experience.figure} ${SITE.experience.label}` },
     { label: "Education", value: "B.S. Computer Science, University of Arizona, 2019" },
   ],
   highlights: [
@@ -263,7 +263,8 @@ export const APPS: AppEntry[] = [
     id: "radius",
     name: "Radius",
     icon: "/icons/radius.png",
-    accent: "#3d5fe0",
+    // A shade deeper than the icon, so white text on it is easy to read.
+    accent: "#213aa3",
     scheme: "dark",
     tagline: "Senior iOS Engineer, 2023 to 2025.",
     tags: ["Tuist", "DocuSign API", "MapKit", "Performance", "Mentorship"],
@@ -313,11 +314,14 @@ export const APPS: AppEntry[] = [
       { label: "Role", value: "iOS Engineer" },
       { label: "When", value: "January 2020 to July 2022" },
       { label: "Result", value: "$150K recovered" },
-      { label: "Reach", value: "10M+ people" },
+      { label: "Reach", value: "10M+ people reached" },
     ],
     links: [{ label: "grab.com", href: "https://www.grab.com" }],
   },
 ];
+
+/** Entries that are places I worked rather than things I made: they have a Role and a When. */
+export const isRole = (e: AppEntry) => !!e.facts?.some((f) => f.label === "When");
 
 /** The interests widget is built but hidden. Flip to bring it back. */
 export const SHOW_INTERESTS = false;

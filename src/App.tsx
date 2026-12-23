@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Link } from "@heroui/react";
 
 import { ALL_ENTRIES, type AppEntry } from "./content/apps";
 import { DEVICE, Phone } from "./components/Phone";
@@ -14,6 +13,7 @@ import { AppSwitcher } from "./components/AppSwitcher";
 import { CloseX } from "./components/CloseX";
 import { ThemeToggle } from "./components/ThemeToggle";
 import { AppScreens, screensFor } from "./components/phone/AppScreens";
+import { RoleCard, hasRoleCard } from "./components/phone/RoleCard";
 import { Splash } from "./components/phone/Splash";
 import { track, trackApp } from "./lib/analytics";
 import { useLive } from "./lib/live";
@@ -26,8 +26,12 @@ const PHONE_EASE = [0.16, 1, 0.3, 1] as const;
 
 const fromHash = () => ALL_ENTRIES.find((e) => e.id === window.location.hash.slice(1)) ?? null;
 
+/**
+ * Wide and tall enough for the phone with a panel beside it: laptops, desktops and tablets.
+ * Phones, upright or on their side, get the page-is-the-home-screen layout instead.
+ */
 function useIsDesktop() {
-  const query = "(min-width: 1024px)";
+  const query = "(min-width: 820px) and (min-height: 560px)";
   const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
   useEffect(() => {
     const mql = window.matchMedia(query);
@@ -40,21 +44,27 @@ function useIsDesktop() {
 
 /**
  * Fit the device to the window, leaving room for the header, dots and footer.
- * Big windows get a larger phone (up to 1.15x), as long as it leaves room for the panel.
+ * Big windows get a larger phone (up to 1.45x, which the bezel image still covers at 2x),
+ * as long as it leaves room for the panel.
+ *
+ * `text` is how much to enlarge the words beside it: on a big monitor the phone grows, and
+ * 15px type next to it would look like a footnote.
  */
 function useDeviceScale() {
-  const fit = () =>
-    Math.max(
+  const fit = () => ({
+    scale: Math.max(
       0.5,
-      Math.min(1.15, (window.innerHeight - 230) / DEVICE.height, (window.innerWidth * 0.36) / DEVICE.width),
-    );
-  const [scale, setScale] = useState(fit);
+      Math.min(1.45, (window.innerHeight - 230) / DEVICE.height, (window.innerWidth * 0.36) / DEVICE.width),
+    ),
+    text: Math.max(1, Math.min(1.5, window.innerHeight / 940, window.innerWidth / 1500)),
+  });
+  const [size, setSize] = useState(fit);
   useEffect(() => {
-    const onResize = () => setScale(fit());
+    const onResize = () => setSize(fit());
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
-  return scale;
+  return size;
 }
 
 const SEEN_KEY = "mg:seen";
@@ -99,7 +109,7 @@ function mix(hex: string, into: string, amount: number) {
 
 export function App() {
   const desktop = useIsDesktop();
-  const scale = useDeviceScale();
+  const { scale, text } = useDeviceScale();
   const { mode, setMode, dark } = useTheme();
   const live = useLive();
   const [open, setOpen] = useState<AppEntry | null>(fromHash);
@@ -150,6 +160,11 @@ export function App() {
     setWeb(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, markSeen]);
+
+  // The tab's title follows what's open, so history and bookmarks say which app it was.
+  useEffect(() => {
+    document.title = open && open.id !== "about" ? `${open.name} · ${SITE.name}` : `${SITE.name} · ${SITE.role}`;
+  }, [open]);
 
   const onDrawerChange = useCallback(
     (next: boolean) => {
@@ -244,6 +259,12 @@ export function App() {
   if (!desktop) {
     return (
       <div data-vaul-drawer-wrapper="" className="min-h-dvh">
+        {/* The home screen is all icons: say who this is for anyone not looking at it. */}
+        {!open && (
+          <h1 className="sr-only">
+            {SITE.name}. {SITE.about.tagline}
+          </h1>
+        )}
         <Phone
           {...phoneProps}
           framed={false}
@@ -365,6 +386,8 @@ export function App() {
                     <Safari url={entry.browser.url} page={entry.browser.page} appId={entry.id} />
                   ) : screensFor(entry, dark) ? (
                     <AppScreens entry={entry} dark={dark} index={screen} onIndex={setScreen} />
+                  ) : hasRoleCard(entry) ? (
+                    <RoleCard entry={entry} />
                   ) : (
                     <Splash entry={entry} />
                   )
@@ -436,6 +459,7 @@ export function App() {
                 exit={{ opacity: 0, x: 20, transition: { duration: 0.15 } }}
                 transition={{ duration: 0.65, delay: 0.12, ease: PHONE_EASE }}
                 className="w-[min(440px,40vw)]"
+                style={{ zoom: text }}
               >
                 <Intro onOpen={openEntry} />
               </motion.aside>
@@ -456,11 +480,13 @@ export function App() {
                       ? "xl:w-[min(820px,54vw)]"
                       : ""
                 }`}
+                style={{ zoom: text }}
               >
                 <DetailContent
                   entry={open}
                   live={live}
                   showClose={false}
+                  hideFacts={hasRoleCard(open)}
                   onLive={() => morph.current?.open()}
                   onClose={() => close("close_button")}
                   onLearnMore={() => {
@@ -474,9 +500,9 @@ export function App() {
         </main>
 
         <footer className="grid h-16 shrink-0 grid-cols-[1fr_auto_1fr] items-center px-6 text-sm">
-          <Link href={`mailto:${SITE.email}`} className="justify-self-start text-muted">
+          <a href={`mailto:${SITE.email}`} className="link justify-self-start text-muted">
             {SITE.email}
-          </Link>
+          </a>
           {/* Only inside an app: hop to another without going home. It lives in one fixed middle
               cell: swapping it for a spacer meant both existed while it faded out, the grid got a
               fourth item, and LinkedIn wrapped onto a new row. */}
@@ -496,13 +522,13 @@ export function App() {
           </div>
           <div className="flex items-center gap-5 justify-self-end">
             {SITE.github && (
-              <Link href={SITE.github} target="_blank" rel="noopener noreferrer" className="text-muted">
+              <a href={SITE.github} target="_blank" rel="noopener noreferrer" className="link text-muted">
                 GitHub
-              </Link>
+              </a>
             )}
-            <Link href={SITE.linkedin.url} target="_blank" rel="noopener noreferrer" className="text-muted">
+            <a href={SITE.linkedin.url} target="_blank" rel="noopener noreferrer" className="link text-muted">
               LinkedIn
-            </Link>
+            </a>
           </div>
         </footer>
       </div>

@@ -1,13 +1,11 @@
 import { Fragment, type ReactNode } from "react";
 import { motion } from "motion/react";
-import { Chip, buttonVariants } from "@heroui/react";
 
 import type { AppEntry, Destination, Market, MarketCell, NetworkSite } from "../content/apps";
 import type { Live } from "../lib/live";
 import { IconArt } from "./AppIcon";
 import { CloseX } from "./CloseX";
 import { Rich } from "../lib/rich";
-import { ComingSoonButton } from "./ComingSoon";
 import { entryName } from "../content/site";
 import { asset, local } from "../lib/asset";
 
@@ -18,6 +16,13 @@ const item = {
   show: { opacity: 1, transition: { duration: 0.35 } },
 };
 
+/**
+ * HeroUI's large button, by its class names. The styles come from its stylesheet (see
+ * globals.css); its React components aren't used, which keeps react-aria out of the bundle.
+ */
+export const buttonVariants = ({ className = "" }: { size?: "lg"; className?: string }) =>
+  `button button--lg button--primary ${className}`;
+
 /** The panel's call-to-action buttons: tall, easy to hit. */
 export const BIG_BUTTON =
   "h-12 gap-2 px-6 text-[16px] font-medium transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-px active:translate-y-0 active:scale-[0.98] [&_svg]:transition-transform [&_svg]:duration-200 hover:[&_svg]:translate-x-0.5";
@@ -26,7 +31,7 @@ const PRIMARY = "bg-foreground text-background hover:bg-foreground/85 hover:shad
 export const SECONDARY = "bg-foreground/10 text-foreground hover:bg-foreground/[0.16]";
 
 /** Small uppercase label above a section, in the same mono as the chips. */
-export const EYEBROW = "font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-foreground/55";
+export const EYEBROW = "font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-foreground/65";
 
 /** The summary beside the phone: who or what, in a few lines, with a way into the details. */
 export function DetailContent({
@@ -37,6 +42,7 @@ export function DetailContent({
   showClose = true,
   gallery,
   onLive,
+  hideFacts = false,
 }: {
   entry: AppEntry;
   live?: Live | null;
@@ -48,6 +54,8 @@ export function DetailContent({
   gallery?: ReactNode;
   /** Desktop, for a live app: open it out on the page (Popup widens into its web dashboard). */
   onLive?: () => void;
+  /** Desktop, when the phone beside the panel is already showing these facts as a card. */
+  hideFacts?: boolean;
 }) {
   const hasData = !!(entry.markets || entry.network || entry.destinations || entry.compare);
   // The hiring card is narrower than the data blocks, so it gets its column sooner (xl, not 2xl),
@@ -80,11 +88,12 @@ export function DetailContent({
               <IconArt entry={entry} size={64} round={entry.id === "about"} />
             </div>
           )}
-          <h2
-            className={`font-medium leading-[1.05] tracking-[-0.03em] ${showClose ? "text-[26px]" : "text-[44px] 2xl:text-[52px]"}`}
+          {/* The page's one main heading while an app is open. */}
+          <h1
+            className={`font-medium leading-[1.05] tracking-[-0.03em] ${showClose ? "text-[26px]" : "text-[44px]"}`}
           >
             {entry.title ?? entryName(entry)}
-          </h2>
+          </h1>
           {entry.tagline && (
             <p className={`text-foreground/65 ${showClose ? "mt-0.5" : "mt-2 text-[17px]"}`}>{entry.tagline}</p>
           )}
@@ -135,7 +144,7 @@ export function DetailContent({
       </motion.div>
 
       {/* What a visitor scans for: role, dates, the number. */}
-      {entry.facts && (
+      {entry.facts && !hideFacts && (
         <motion.dl
           variants={item}
           className={`grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-2.5 border-y border-foreground/10 py-4 ${left}`}
@@ -168,7 +177,6 @@ export function DetailContent({
           ) : (
             entry.links[0] && <LinkButton link={entry.links[0]} primary={!(entry.live && onLive)} />
           )}
-          {entry.comingSoon && <ComingSoonButton entry={entry} />}
           {entry.follow && <LinkButton link={entry.follow} />}
           {/* No longer story to tell: the rest of the links take the drawer's place. */}
           {entry.article ? (
@@ -238,13 +246,12 @@ export function Tags({ tags }: { tags: string[] }) {
   return (
     <div className="flex flex-wrap gap-1.5">
       {tags.map((tag) => (
-        <Chip
+        <span
           key={tag}
-          size="sm"
-          className="rounded-[5px] bg-foreground/[0.07] px-2 font-mono text-[11px] uppercase tracking-[0.06em] text-foreground/80"
+          className="chip chip--default chip--sm chip--secondary rounded-[5px] bg-foreground/[0.07] px-2 font-mono text-[11px] uppercase tracking-[0.06em] text-foreground/80"
         >
-          {tag}
-        </Chip>
+          <span className="chip__label">{tag}</span>
+        </span>
       ))}
     </div>
   );

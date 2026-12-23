@@ -6,7 +6,6 @@ import { track } from "../lib/analytics";
 import { IconArt } from "./AppIcon";
 import { CloseX } from "./CloseX";
 import { Rich } from "../lib/rich";
-import { ComingSoonButton } from "./ComingSoon";
 import { EYEBROW, LinkButton, Tags } from "./DetailPanel";
 import { entryName } from "../content/site";
 
@@ -138,7 +137,6 @@ export function AppDrawer({
                     <LinkButton key={l.href} link={l} primary={i === 0} />
                   ))}
                   {entry.appStore && <LinkButton link={{ label: "App Store", href: entry.appStore }} />}
-                  {entry.comingSoon && <ComingSoonButton entry={entry} />}
                   {entry.follow && <LinkButton link={entry.follow} />}
                 </div>
               </div>

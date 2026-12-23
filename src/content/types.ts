@@ -63,11 +63,6 @@ export type AppEntry = {
   /** The app's App Store page: an "App Store" button in the drawer. */
   appStore?: string;
   /**
-   * Not out yet: an "App Store" button that opens a "coming soon" modal instead,
-   * with this line. Needs a sign-up endpoint (POST /api/waitlist), which this site doesn't ship.
-   */
-  comingSoon?: string;
-  /**
    * Real screenshots (804×1748, in /public/screens) shown inside the phone
    * when the app opens, in order. `scheme` is the screens' own look, which
    * sets the home indicator; `dark` swaps in for dark mode where it exists.

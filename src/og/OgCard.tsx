@@ -5,6 +5,7 @@ import { SITE } from "../content/site";
 import { asset } from "../lib/asset";
 import { IconArt } from "../components/AppIcon";
 import { ContactCard } from "../components/phone/ContactCard";
+import { RoleCard, hasRoleCard } from "../components/phone/RoleCard";
 import { Splash } from "../components/phone/Splash";
 import { PopupScreen } from "../popup/PopupLive";
 import { DEVICE, SCREEN } from "../components/phone/constants";
@@ -55,7 +56,7 @@ export function OgCard({ id }: { id: string }) {
           >
             <Screen entry={entry} />
           </div>
-          <img src={asset("/device/iphone-17-black.png")} alt="" className="absolute inset-0 size-full" />
+          <img src={asset("/device/iphone-17-black.webp")} alt="" className="absolute inset-0 size-full" />
         </div>
       </div>
 
@@ -97,5 +98,6 @@ function Screen({ entry }: { entry: AppEntry | null }) {
   if (entry.live === "popup") return <PopupScreen />;
   const first = entry.screens?.light.find((s) => !s.endsWith(".mp4"));
   if (first) return <img src={asset(first)} alt="" className="size-full object-cover" />;
+  if (hasRoleCard(entry)) return <RoleCard entry={entry} />;
   return <Splash entry={entry} />;
 }

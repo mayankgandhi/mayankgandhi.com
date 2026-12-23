@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useDragControls, useMotionValue, useTransform, type PanInfo } from "motion/react";
 
-import { ABOUT, APPS, INTERESTS, SHOW_INTERESTS, WORK, type AppEntry } from "../content/apps";
+import { ABOUT, APPS, INTERESTS, SHOW_INTERESTS, WORK, isRole, type AppEntry } from "../content/apps";
 import { track } from "../lib/analytics";
 import { AppIcon } from "./AppIcon";
 import { InterestsWidget } from "./InterestsWidget";
 import { ContextMenu, type MenuAction, type MenuAnchor } from "./phone/ContextMenu";
 import { DEVICE, GLASS, GLASS_EDGE, GRID, SCREEN, WIDGET } from "./phone/constants";
 import { DOCK_ICONS, Dock, SearchPill, type DockId } from "./phone/Dock";
-import { MeWidget } from "./phone/HomeWidgets";
+import { ExperienceWidget, MeWidget, PopupWidget } from "./phone/HomeWidgets";
 import { IOSAlert, type AlertAction } from "./phone/IOSAlert";
 import { LockScreen } from "./phone/LockScreen";
 import { Spotlight } from "./phone/Spotlight";
@@ -120,9 +120,20 @@ export function Phone({
   useEffect(() => {
     if (!open) setHomeHidden(false);
   }, [open]);
+  // An app opened from the page beside the phone (the intro's buttons, a link) while the lock
+  // screen is still up: the phone unlocks straight into it, as a notification does.
+  useEffect(() => {
+    if (!open || !locked) return;
+    storage.set(sessionStorage, UNLOCKED_KEY, "1");
+    setHomeHidden(true);
+    setLocked(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
   useEffect(() => onLockedChange?.(locked), [locked, onLockedChange]);
 
   const apps = order.map((id) => APPS.find((a) => a.id === id)!);
+  /** The app the intro points at gets a widget of its own. */
+  const featured = APPS.find((a) => a.id === SITE.intro.start);
 
   /** Viewport px → screen points (the framed device is CSS-scaled). */
   const toScreen = useCallback((x: number, y: number) => {
@@ -447,6 +458,16 @@ export function Phone({
           ))}
         </div>
 
+        {/* Rows five and six: the main product, and the résumé at a glance. On a short phone
+            (no frame, so the real screen's height) they'd run into the dock, so they sit out. */}
+        <div className={`justify-between ${framed ? "flex" : "hidden [@media(min-height:800px)]:flex"}`}>
+          {featured && <PopupWidget entry={featured} onOpen={(rect) => handleOpen(featured, rect, "widget")} />}
+          <ExperienceWidget
+            places={APPS.filter(isRole)}
+            dark={dark}
+            onOpen={(rect) => handleOpen(ABOUT, rect, "widget")}
+          />
+        </div>
         {SHOW_INTERESTS && (
           <div className="flex shrink-0 flex-col items-center" style={{ height: 2 * GRID.rowPitch }}>
             <InterestsWidget height={WIDGET.medium.height} onOpen={(rect) => handleOpen(INTERESTS, rect)} />
@@ -586,7 +607,7 @@ export function Phone({
       >
         {screen}
         <img
-          src={asset("/device/iphone-17-black.png")}
+          src={asset("/device/iphone-17-black.webp")}
           alt=""
           draggable={false}
           className="pointer-events-none absolute inset-0 size-full select-none transition-[filter] duration-700"

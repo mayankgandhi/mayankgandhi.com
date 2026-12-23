@@ -3,7 +3,9 @@ import { motion } from "motion/react";
 
 import { SHAPE, Squircle } from "../../lib/squircle";
 import { GRID, LABEL, WIDGET } from "./constants";
+import type { AppEntry } from "../../content/apps";
 import { SITE } from "../../content/site";
+import { IconArt } from "../AppIcon";
 import { asset } from "../../lib/asset";
 
 type OpenFrom = (rect: DOMRect) => void;
@@ -88,6 +90,87 @@ export function MeWidget({ onOpen, dark }: { onOpen: OpenFrom; dark: boolean }) 
           </span>
         </span>
         <span className="absolute bottom-[6px] right-[10px] text-[7px] text-white/70">© OpenStreetMap</span>
+      </WidgetButton>
+    </Slot>
+  );
+}
+
+/** Popup's bag, from its brand kit: two straps, and the one piece of stock as a dot. */
+function Tote({ size }: { size: number }) {
+  return (
+    <svg width={size} height={(size * 481) / 388} viewBox="0 0 388 481" aria-hidden>
+      <path
+        fill="none"
+        stroke="#FFF6E9"
+        strokeWidth="14.8"
+        d="M83.5 226a110.5 218.5 0 0 1 221 0M112.5 226a81.5 190 0 0 1 163 0"
+      />
+      <path fill="#FFF6E9" d="M0 212H388V405a76 76 0 0 1-76 76H76a76 76 0 0 1-76-76Z" />
+      <circle cx="194" cy="346.5" r="56.5" fill="#FF5A4E" />
+    </svg>
+  );
+}
+
+/** Small widget for the main thing on this phone: Popup, in its own colours. */
+export function PopupWidget({ entry, onOpen }: { entry: AppEntry; onOpen: OpenFrom }) {
+  return (
+    <Slot label={entry.name} width={WIDGET.small.size}>
+      <WidgetButton label={`${entry.name}: ${entry.tagline}`} onOpen={onOpen} height={WIDGET.small.size}>
+        <span className="absolute inset-0 flex flex-col justify-between bg-[#2340e8] p-[14px] text-[#fff6e9]">
+          <Tote size={34} />
+          <span>
+            <span className="block text-[19px] font-bold leading-[22px] tracking-[-0.5px]">
+              One stock,
+              <br />
+              two shops.
+            </span>
+            <span className="mt-[5px] block text-[12px] font-medium leading-[15px] text-[#fff6e9]/75">
+              iPhone, web and backend
+            </span>
+          </span>
+        </span>
+      </WidgetButton>
+    </Slot>
+  );
+}
+
+/** Small widget for the résumé in one glance: how long, and where. Opens the About page. */
+export function ExperienceWidget({
+  places,
+  dark,
+  onOpen,
+}: {
+  /** The places worked, newest first: their icons sit along the top. */
+  places: AppEntry[];
+  dark: boolean;
+  onOpen: OpenFrom;
+}) {
+  return (
+    <Slot label="Experience" width={WIDGET.small.size}>
+      <WidgetButton
+        label={`Experience: ${SITE.experience.figure} ${SITE.experience.label}, at ${places.map((p) => p.name).join(", ")}`}
+        onOpen={onOpen}
+        height={WIDGET.small.size}
+      >
+        <span
+          className={`absolute inset-0 flex flex-col justify-between p-[14px] transition-colors duration-700 ${dark ? "bg-[#1c1c1e] text-white" : "bg-white text-neutral-900"}`}
+        >
+          <span className="flex gap-[6px]">
+            {places.map((p) => (
+              <span key={p.id} className="size-[30px] [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.18))]">
+                <IconArt entry={p} size={30} />
+              </span>
+            ))}
+          </span>
+          <span>
+            <span className="block text-[30px] font-bold leading-[32px] tracking-[-1px] tabular-nums">
+              {SITE.experience.figure}
+            </span>
+            <span className={`mt-[2px] block text-[12px] font-medium leading-[15px] ${dark ? "text-white/60" : "text-neutral-900/60"}`}>
+              {SITE.experience.label}
+            </span>
+          </span>
+        </span>
       </WidgetButton>
     </Slot>
   );

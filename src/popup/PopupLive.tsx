@@ -493,20 +493,20 @@ export function PopupInline() {
   };
 
   return (
-    <section aria-label="Popup, live">
+    <section aria-label="Popup, live" className="max-w-[430px]">
       <div
         ref={host}
         role="img"
         aria-label={`Popup's home screen ${web ? "on the web" : "on iPhone"}, showing a sample shop`}
         className="relative h-[clamp(440px,66dvh,620px)] w-full overflow-hidden rounded-[22px] bg-[#fff6e9] shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_10px_28px_-12px_rgba(0,0,0,0.35)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       />
-      <div className="mt-3 flex items-start justify-between gap-4">
-        <p aria-live="polite" className="text-[13px] leading-snug text-foreground/65">
+      <div className="mt-3 flex flex-col items-stretch gap-2.5">
+        <Switch web={web} onChange={change} />
+        <p aria-live="polite" className="min-h-[2.6em] text-[13px] leading-snug text-foreground/65">
           {web
             ? "Swipe across it. The four tabs became the sidebar, and everything under More got its own row."
             : "The iPhone app. Switch to Web and the same screen opens out. The shop is a sample."}
         </p>
-        <Switch web={web} onChange={change} />
       </div>
     </section>
   );
