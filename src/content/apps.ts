@@ -21,17 +21,17 @@ export const ABOUT: AppEntry = {
   facts: [
     { label: "Based in", value: "Bengaluru, India" },
     { label: "Experience", value: `${SITE.experience.figure} ${SITE.experience.label}` },
-    { label: "At Radius", value: "40% less development time" },
-    { label: "At Compass", value: "$200K a year saved" },
-    { label: "At Grab", value: "$150K recovered; features reached 10M+ people" },
+    { label: "At Radius", value: "40% less time to white-label apps" },
+    { label: "At Compass", value: "$200K saved annually on Branch.io" },
+    { label: "At Grab", value: "$150K in overdue payments recovered" },
     { label: "Education", value: "B.S. Computer Science, University of Arizona, 2019" },
   ],
   highlights: [
     "Popup: iPhone app, web dashboard, online shop and backend, built solo",
     "Cashew and Ticker are on the App Store",
-    "$200K a year saved at Compass",
-    "$150K recovered at Grab, on features that reached 10M+ people",
-    "40% less development time at Radius",
+    "Compass: saved $200K a year by replacing Branch.io with a native solution",
+    "Grab: recovered $150K in overdue payments",
+    "Radius: cut the time to white-label apps by 40% with Tuist",
   ],
   article: [
     {
@@ -44,9 +44,9 @@ export const ABOUT: AppEntry = {
     {
       title: "Previous roles",
       body: [
-        "[Radius](#radius), Senior iOS Engineer, February 2023 to July 2025. I set up one modular codebase for three apps, with a shared design system and networking layer. Development time fell by 40%.",
-        "[Compass](#compass), iOS Engineer II, July 2022 to January 2023. I led a Swift modernisation across a 35-engineer iOS team and brought in The Composable Architecture.",
-        "[Grab](#grab), iOS Engineer, January 2020 to July 2022. I built risk-management features that reached more than 10 million people.",
+        "[Radius](#radius), Senior iOS Engineer, February 2023 to July 2025. I set up one modular codebase for three apps, with a shared design system and networking layer. Using Tuist to build branded versions of those apps cut the time that work took by 40%.",
+        "[Compass](#compass), iOS Engineer II, July 2022 to January 2023. I led a Swift modernisation across a 35-engineer iOS team and brought in The Composable Architecture. Separately, switching from Branch.io to a native solution saved $200K a year.",
+        "[Grab](#grab), iOS Engineer, January 2020 to July 2022. I built risk-management features that reached more than 10 million people. The team recovered $150K in overdue user payments.",
       ],
     },
     {
@@ -54,6 +54,12 @@ export const ABOUT: AppEntry = {
       body: [
         "Web and backend, on Popup: Next.js, React and TypeScript, with PostgreSQL and Deno edge functions behind them.",
         "iPhone: Swift, SwiftUI, UIKit and Combine. The Composable Architecture, RIBs and Tuist modules. Core Data, SwiftData and Core ML. WidgetKit, MapKit and push notifications.",
+      ],
+    },
+    {
+      title: "Get in touch",
+      body: [
+        "If you’re building a product and want to talk about what to make or how to ship it, send me an email.",
       ],
     },
     {
@@ -95,8 +101,8 @@ export const APPS: AppEntry[] = [
     ],
     facts: [
       SOLO,
-      { label: "Started", value: "February 2026" },
-      { label: "Status", value: "Live on the web. The iPhone app isn't on the App Store yet" },
+      { label: "Started", value: "December 2026" },
+      { label: "Release", value: "Planned for the week of December 21, 2026" },
       { label: "Price", value: "Free for 10 products. Pro is ₹599 a month" },
       { label: "Tests", value: "1,800+ database tests run before any change ships" },
     ],
@@ -131,7 +137,7 @@ export const APPS: AppEntry[] = [
       {
         title: "Next",
         body: [
-          "The iPhone app, for orders and products, is on its way to the App Store. Billing at the stall stays in the browser, so it works on any phone.",
+          "The iPhone app is for managing orders and products. Billing at the stall works in the browser on any phone. See [mypopup.shop](https://mypopup.shop) for availability.",
         ],
       },
     ],
@@ -284,12 +290,12 @@ export const APPS: AppEntry[] = [
     tagline: "Senior iOS Engineer, 2023 to 2025",
     tags: ["Swift", "Tuist", "DocuSign API", "MapKit"],
     body: [
-      "Radius is a brokerage and community for real estate agents. I set up one modular codebase for its three iPhone apps, with a shared design system and networking layer.",
+      "Radius is a brokerage and community for real estate agents. I set up one modular codebase for its three iPhone apps, with a shared design system and networking layer. Tuist made it faster to build branded versions from that codebase.",
     ],
     facts: [
       { label: "Role", value: "Senior iOS Engineer" },
       { label: "When", value: "February 2023 to July 2025" },
-      { label: "Result", value: "40% less development time" },
+      { label: "Result", value: "40% less time to white-label apps" },
       { label: "Product", value: "2M+ listings" },
     ],
     links: [{ label: "radiusagent.com", href: "https://www.radiusagent.com" }],
@@ -303,12 +309,12 @@ export const APPS: AppEntry[] = [
     tagline: "iOS Engineer II, 2022 to 2023",
     tags: ["Swift", "TCA", "Core ML"],
     body: [
-      "Compass is a real estate company. I led a Swift modernisation across its 35-engineer iOS team, bringing in The Composable Architecture to standardise how state is managed.",
+      "Compass is a real estate company. I led a Swift modernisation across its 35-engineer iOS team, bringing in The Composable Architecture to standardise how state is managed. Separately, the switch from Branch.io to a native solution reduced annual costs.",
     ],
     facts: [
       { label: "Role", value: "iOS Engineer II" },
       { label: "When", value: "July 2022 to January 2023" },
-      { label: "Result", value: "$200K a year saved" },
+      { label: "Result", value: "$200K saved annually on Branch.io" },
       { label: "Team", value: "35 iOS engineers" },
     ],
     links: [{ label: "compass.com", href: "https://www.compass.com" }],
@@ -324,12 +330,12 @@ export const APPS: AppEntry[] = [
     tagline: "iOS Engineer, 2020 to 2022",
     tags: ["Swift", "RIBs", "Risk"],
     body: [
-      "Grab is an app for rides, food and payments across Southeast Asia. I designed and shipped risk-management features inside its large RIBs codebase.",
+      "Grab is an app for rides, food and payments across Southeast Asia. I designed and shipped risk-management features in its RIBs codebase. The team recovered overdue payments from users who hadn’t paid.",
     ],
     facts: [
       { label: "Role", value: "iOS Engineer" },
       { label: "When", value: "January 2020 to July 2022" },
-      { label: "Result", value: "$150K recovered" },
+      { label: "Result", value: "$150K in overdue payments recovered" },
       { label: "Reach", value: "10M+ people reached" },
     ],
     links: [{ label: "grab.com", href: "https://www.grab.com" }],
