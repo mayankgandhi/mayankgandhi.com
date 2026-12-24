@@ -19,14 +19,14 @@ export const SITE = {
   },
   /** The About page's words: the line under the name, and the paragraphs below it. */
   about: {
-    tagline: "Builder. Previously iOS at Grab, Compass and Radius.",
+    tagline: "Builder. I make products for iPhone and the web.",
     body: [
-      "I build whole products on my own: web, iPhone and backend. The largest is Popup, which is an iPhone app, a web dashboard, an online shop and the backend under them.",
-      "From 2020 to 2025 I worked on iOS teams at Grab, Compass and Radius.",
+      "I design and build products from the first screen to the backend. My biggest project is Popup, which brings stall billing, an online shop and stock management into one system.",
+      "Before Popup, I worked on iOS teams at Grab, Compass and Radius.",
     ],
   },
   /** The Experience widget on the home screen: one figure, and what it counts. */
-  experience: { figure: "6+ years", label: "building for Apple platforms" },
+  experience: { figure: "7+ years", label: "of software engineering experience" },
   /** The one-line summary link previews show (Open Graph, search results). */
   description:
     "Mayank Gandhi builds whole products on his own, across web, mobile and backend. This site is his iPhone: open an app to see the work.",
