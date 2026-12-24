@@ -11,9 +11,9 @@ import { asset } from "../../lib/asset";
 type OpenFrom = (rect: DOMRect) => void;
 
 /** A widget slot two icon rows tall: the widget, then its label like an app icon's. */
-function Slot({ label, width, children }: { label: string; width: number | string; children: ReactNode }) {
+function Slot({ label, width, height = 2 * GRID.rowPitch, children }: { label: string; width: number | string; height?: number | string; children: ReactNode }) {
   return (
-    <div className="flex shrink-0 flex-col items-center" style={{ height: 2 * GRID.rowPitch, width }}>
+    <div className="flex shrink-0 flex-col items-center" style={{ height, width }}>
       {children}
       <span className={`mt-[6.5px] ${LABEL}`}>{label}</span>
     </div>
@@ -28,7 +28,7 @@ function WidgetButton({
 }: {
   label: string;
   onOpen: OpenFrom;
-  height: number;
+  height: number | string;
   children: ReactNode;
 }) {
   return (
@@ -53,11 +53,11 @@ function WidgetButton({
  */
 export function MeWidget({ onOpen, dark }: { onOpen: OpenFrom; dark: boolean }) {
   return (
-    <Slot label="About me" width="100%">
+    <Slot label="About me" width="100%" height={`var(--me-slot, ${2 * GRID.rowPitch}px)`}>
       <WidgetButton
         label={`About ${SITE.name}, based in ${SITE.city.name}`}
         onOpen={onOpen}
-        height={WIDGET.medium.height}
+        height={`var(--me-height, ${WIDGET.medium.height}px)`}
       >
         <img src={asset(SITE.city.map.light)} alt="" draggable={false} className="absolute inset-0 size-full object-cover" />
         <img

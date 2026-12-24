@@ -130,6 +130,7 @@ export function App() {
   drawerRef.current = drawer;
   // Popup can widen from the phone into its web dashboard (popup/PopupLive.tsx).
   const morph = useRef<PopupMorphHandle>(null);
+  const popupDetail = useRef<HTMLDivElement>(null);
   const phoneBox = useRef<HTMLDivElement>(null);
   const [web, setWeb] = useState(false);
 
@@ -492,18 +493,20 @@ export function App() {
                 // Every app's title sits at the same height: a little below the top of the phone.
                 style={{ zoom: text, marginTop: (40 * scale) / text }}
               >
-                <DetailContent
-                  entry={open}
-                  live={live}
-                  showClose={false}
-                  hideFacts={hasRoleCard(open)}
-                  onLive={() => morph.current?.open()}
-                  onClose={() => close("close_button")}
-                  onLearnMore={() => {
-                    track("learn_more", { app: open?.id });
-                    setDrawer(true);
-                  }}
-                />
+                <div ref={open.live === "popup" ? popupDetail : undefined}>
+                  <DetailContent
+                    entry={open}
+                    live={live}
+                    showClose={false}
+                    hideFacts={hasRoleCard(open)}
+                    onLive={() => morph.current?.open()}
+                    onClose={() => close("close_button")}
+                    onLearnMore={() => {
+                      track("learn_more", { app: open?.id });
+                      setDrawer(true);
+                    }}
+                  />
+                </div>
               </motion.aside>
             )}
           </AnimatePresence>
@@ -544,7 +547,7 @@ export function App() {
         </footer>
       </div>
       {open?.live === "popup" && !phoneLocked && (
-        <PopupMorph ref={morph} anchor={phoneBox} theme={pageScheme} hidden={drawer} onWeb={setWeb} />
+        <PopupMorph ref={morph} anchor={phoneBox} detail={popupDetail} theme={pageScheme} hidden={drawer} onWeb={setWeb} />
       )}
       <AppDrawer
         entry={open}

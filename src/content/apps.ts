@@ -21,9 +21,9 @@ export const ABOUT: AppEntry = {
   facts: [
     { label: "Based in", value: "Bengaluru, India" },
     { label: "Experience", value: `${SITE.experience.figure} ${SITE.experience.label}` },
-    { label: "At Radius", value: "40% less time to white-label apps" },
-    { label: "At Compass", value: "$200K saved annually on Branch.io" },
-    { label: "At Grab", value: "$150K in overdue payments recovered" },
+    { label: "At Radius", value: "40% less time to brand apps" },
+    { label: "At Compass", value: "$200K annual Branch.io savings" },
+    { label: "At Grab", value: "$150K in recovered arrears" },
     { label: "Education", value: "B.S. Computer Science, University of Arizona, 2019" },
   ],
   highlights: [
@@ -102,7 +102,7 @@ export const APPS: AppEntry[] = [
     facts: [
       SOLO,
       { label: "Started", value: "December 2026" },
-      { label: "Release", value: "Planned for the week of December 21, 2026" },
+      { label: "Release", value: "Planned for Dec 21–27, 2026" },
       { label: "Price", value: "Free for 10 products. Pro is ₹599 a month" },
       { label: "Tests", value: "1,800+ database tests run before any change ships" },
     ],
@@ -295,7 +295,7 @@ export const APPS: AppEntry[] = [
     facts: [
       { label: "Role", value: "Senior iOS Engineer" },
       { label: "When", value: "February 2023 to July 2025" },
-      { label: "Result", value: "40% less time to white-label apps" },
+      { label: "Result", value: "40% less time to brand apps" },
       { label: "Product", value: "2M+ listings" },
     ],
     links: [{ label: "radiusagent.com", href: "https://www.radiusagent.com" }],
@@ -314,7 +314,7 @@ export const APPS: AppEntry[] = [
     facts: [
       { label: "Role", value: "iOS Engineer II" },
       { label: "When", value: "July 2022 to January 2023" },
-      { label: "Result", value: "$200K saved annually on Branch.io" },
+      { label: "Result", value: "$200K annual Branch.io savings" },
       { label: "Team", value: "35 iOS engineers" },
     ],
     links: [{ label: "compass.com", href: "https://www.compass.com" }],
@@ -335,7 +335,7 @@ export const APPS: AppEntry[] = [
     facts: [
       { label: "Role", value: "iOS Engineer" },
       { label: "When", value: "January 2020 to July 2022" },
-      { label: "Result", value: "$150K in overdue payments recovered" },
+      { label: "Result", value: "$150K in recovered arrears" },
       { label: "Reach", value: "10M+ people reached" },
     ],
     links: [{ label: "grab.com", href: "https://www.grab.com" }],

@@ -5,7 +5,7 @@ export function CloseX({ onPress, label = "Close" }: { onPress: () => void; labe
       type="button"
       aria-label={label}
       onClick={onPress}
-      className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-foreground/[0.08] text-foreground/80 outline-none transition-colors hover:bg-foreground/[0.14] hover:text-foreground focus-visible:ring-2 focus-visible:ring-foreground/40"
+      className="flex size-11 shrink-0 md:size-10 cursor-pointer items-center justify-center rounded-full bg-foreground/[0.08] text-foreground/80 outline-none transition-colors hover:bg-foreground/[0.14] hover:text-foreground focus-visible:ring-2 focus-visible:ring-foreground/40"
     >
       <svg
         width="14"

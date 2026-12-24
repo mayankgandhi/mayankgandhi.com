@@ -116,7 +116,7 @@ export function LockScreen({
       >
         {/* Lock glyph, date and the big clock */}
         <div
-          className={`flex flex-col items-center text-white ${framed ? "pt-[60px]" : "pt-[max(48px,env(safe-area-inset-top))]"}`}
+          className={`flex flex-col items-center text-white ${framed ? "pt-[60px]" : "pt-[max(48px,env(safe-area-inset-top))] [@media(max-height:540px)]:pt-[max(16px,env(safe-area-inset-top))]"}`}
         >
           <svg width="13" height="17" viewBox="0 0 13 17" fill="currentColor" className="opacity-90" aria-hidden>
             <path d="M6.5 0A4.5 4.5 0 0 0 2 4.5V7h-.5A1.5 1.5 0 0 0 0 8.5v7A1.5 1.5 0 0 0 1.5 17h10a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 11.5 7H11V4.5A4.5 4.5 0 0 0 6.5 0Zm3 7h-6V4.5a3 3 0 0 1 6 0V7Z" />
@@ -124,13 +124,13 @@ export function LockScreen({
           <p className="mt-[10px] text-[20px] font-semibold tracking-[-0.3px] opacity-90 [text-shadow:0_1px_8px_rgba(0,0,0,0.15)]">
             {formatLockDate(now)}
           </p>
-          <p className="lock-clock -mt-[2px] text-[104px] font-bold leading-[1] tracking-[-3px] tabular-nums">
+          <p className={`lock-clock -mt-[2px] text-[104px] font-bold leading-[1] tracking-[-3px] tabular-nums ${framed ? "" : "[@media(max-height:540px)]:!text-[clamp(46px,17dvh,76px)]"}`}>
             {formatTime(now)}
           </p>
         </div>
 
         {/* Notifications, arriving one at a time */}
-        <div className="mt-auto flex w-full flex-col gap-[8px] px-[12px] pb-[150px]">
+        <div className={`mt-auto flex w-full flex-col gap-[8px] px-[12px] pb-[150px] ${framed ? "" : "mx-auto max-w-[480px] [@media(max-height:540px)]:pb-[86px]"}`}>
           {notes.map((n, i) => (
             <motion.button
               key={n.entry.id}
@@ -140,7 +140,7 @@ export function LockScreen({
               transition={{ delay: 0.6 + i * 0.45, type: "spring", stiffness: 320, damping: 26 }}
               whileTap={{ scale: 0.97 }}
               onClick={(e) => openFrom(n.entry, e.currentTarget.getBoundingClientRect())}
-              className="relative w-full cursor-pointer text-left"
+              className={`relative w-full cursor-pointer text-left ${!framed && i > 0 ? "[@media(max-height:540px)]:hidden" : ""}`}
             >
               <Squircle
                 radius={24}
@@ -171,7 +171,7 @@ export function LockScreen({
 
       {/* Flashlight and camera, and the hint */}
       <motion.div className="absolute inset-x-0 bottom-0" style={{ opacity: contentOpacity }}>
-        <div className="flex items-center justify-between px-[46px] pb-[46px]">
+        <div className={`flex items-center justify-between px-[46px] pb-[46px] ${framed ? "" : "mx-auto max-w-[480px] [@media(max-height:540px)]:pb-[max(16px,env(safe-area-inset-bottom))]"}`}>
           <QuickButton
             label={torch ? "Turn flashlight off" : "Turn flashlight on"}
             active={torch}
@@ -184,7 +184,13 @@ export function LockScreen({
               <path d="M2 0h12a1 1 0 0 1 1 1v4c0 1.5-1 3-2.2 4.4L12 10.5V23a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V10.5l-.8-1.1C2 8 1 6.5 1 5V1a1 1 0 0 1 1-1Zm6 13a1.5 1.5 0 0 0-1.5 1.5v2a1.5 1.5 0 0 0 3 0v-2A1.5 1.5 0 0 0 8 13Z" />
             </svg>
           </QuickButton>
-          <span className="lock-hint text-[15px] font-medium tracking-[-0.2px]">{framed ? "Click to unlock" : "Swipe up to open"}</span>
+          {framed ? (
+            <span className="lock-hint text-[15px] font-medium tracking-[-0.2px]">Click to unlock</span>
+          ) : (
+            <button type="button" aria-label="Open portfolio" onClick={() => unlock("button")} className="lock-hint min-h-11 cursor-pointer rounded-full px-2 text-[15px] font-medium tracking-[-0.2px] focus-visible:outline-2 focus-visible:outline-white">
+              Open portfolio
+            </button>
+          )}
           <QuickButton label="Camera" onPress={() => track("lock_screen_control", { control: "camera" })}>
             <svg width="24" height="19" viewBox="0 0 24 19" fill="currentColor" aria-hidden>
               <path d="M8.5 0h7l1.6 2.5H21a3 3 0 0 1 3 3V16a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V5.5a3 3 0 0 1 3-3h3.9L8.5 0ZM12 5.5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z" />

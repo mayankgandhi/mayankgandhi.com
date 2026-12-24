@@ -418,7 +418,8 @@ export function Phone({
       {/* The home screen. Re-keyed on unlock so the icons fly in like iOS. */}
       <motion.div
         key={unlockCount}
-        className={`relative flex h-full flex-col ${homeHidden ? "invisible" : ""}`}
+        className={`relative flex h-full flex-col ${homeHidden ? "invisible" : ""} ${framed ? "" : "mx-auto max-w-[480px] [@media(max-height:540px)]:overflow-y-auto [@media(max-height:540px)]:overscroll-contain [@media(max-height:540px)]:!h-[calc(100%-max(92px,env(safe-area-inset-bottom)+84px))] [@media(max-height:540px)]:pb-2 [@media(max-height:540px)]:[--me-slot:144px] [@media(max-height:540px)]:[--me-height:112px] [@media(max-height:540px)]:[--home-row:84px]"}`}
+        inert={locked || !!open || spotlight}
         initial={unlockCount ? { scale: 1.12, opacity: 0 } : false}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ type: "spring", stiffness: 220, damping: 26 }}
@@ -430,6 +431,7 @@ export function Phone({
         onPointerDown={onHomePointerDown}
         onPointerUp={cancelEmptyPress}
         onPointerLeave={cancelEmptyPress}
+        onPointerCancel={cancelEmptyPress}
         onClick={(e) => e.target === e.currentTarget && setEditing(false)}
       >
         <MeWidget dark={dark} onOpen={(rect) => handleOpen(ABOUT, rect, "widget")} />
@@ -437,8 +439,8 @@ export function Phone({
         {/* The Find My widget fills two icon rows; apps start on row three. */}
         <div
           ref={gridRef}
-          className="grid justify-between px-[4px]"
-          style={{ gridTemplateColumns: `repeat(4, ${GRID.icon}px)`, gridAutoRows: GRID.rowPitch }}
+          className="grid shrink-0 justify-between px-[4px]"
+          style={{ gridTemplateColumns: `repeat(4, ${GRID.icon}px)`, gridAutoRows: `var(--home-row, ${GRID.rowPitch}px)` }}
         >
           {apps.map((entry, i) => (
             <AppIcon
@@ -473,11 +475,18 @@ export function Phone({
             <InterestsWidget height={WIDGET.medium.height} onOpen={(rect) => handleOpen(INTERESTS, rect)} />
           </div>
         )}
+        {!framed && (
+          <SearchPill inline framed={false} hidden={spotlight} onPress={() => {
+            track("spotlight_open", { trigger: "search_pill" });
+            setSpotlight(true);
+          }} />
+        )}
       </motion.div>
 
       {/* Hidden instantly (not faded) on the notification path, so it never flashes up. */}
-      <div className={homeHidden ? "invisible" : undefined} style={{ display: "contents" }}>
+      <div className={homeHidden ? "invisible" : undefined} style={{ display: "contents" }} inert={locked || !!open || spotlight}>
         <SearchPill
+          framed={framed}
           onPress={() => {
             track("spotlight_open", { trigger: "search_pill" });
             setSpotlight(true);
@@ -517,8 +526,8 @@ export function Phone({
             style={{ transformOrigin: origin ? `${origin.x}px ${origin.y}px` : "50% 50%" }}
             initial={{ scale: 0.16, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.16, opacity: 0 }}
-            transition={{ type: "spring", stiffness: 280, damping: 30 }}
+            exit={{ scale: 0.16, opacity: 0, pointerEvents: "none" }}
+            transition={{ type: "spring", stiffness: 280, damping: 30, pointerEvents: { duration: 0 } }}
           >
             <motion.div
               className="absolute inset-0 overflow-hidden"

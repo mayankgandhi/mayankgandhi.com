@@ -169,6 +169,7 @@ export const PopupMorph = forwardRef<
   {
     /** The phone mockup's box on the page (450×920pt, scaled). Hidden while the stand-in is out. */
     anchor: RefObject<HTMLElement | null>;
+    detail: RefObject<HTMLElement | null>;
     /** Light or dark page, for the caption and switch under the window. */
     theme: "light" | "dark";
     /** Hide the handle, e.g. while a drawer covers the page. */
@@ -176,7 +177,7 @@ export const PopupMorph = forwardRef<
     /** Told when it starts becoming a window, and when it starts coming back. */
     onWeb?: (web: boolean) => void;
   }
->(function PopupMorph({ anchor, theme, hidden = false, onWeb }, ref) {
+>(function PopupMorph({ anchor, detail, theme, hidden = false, onWeb }, ref) {
   const layer = useRef<HTMLDivElement>(null);
   const grip = useRef<HTMLDivElement>(null);
   const controls = useRef<HTMLDivElement>(null);
@@ -245,6 +246,8 @@ export const PopupMorph = forwardRef<
       scene.current = null;
     }
     if (anchor.current) anchor.current.style.visibility = scene.current ? "hidden" : "";
+    // Clear the copy before the widening frame reaches it, then restore it on return.
+    if (detail.current) detail.current.style.opacity = String(1 - clamp(q / 0.24));
 
     const t = clamp(q);
     const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -266,7 +269,7 @@ export const PopupMorph = forwardRef<
       st.left = `${b.x}px`;
       st.width = `${b.w}px`;
     }
-  }, [anchor, frames]);
+  }, [anchor, detail, frames]);
 
   // Keep the handle on the phone while the phone is still arriving (it slides aside as the
   // app opens), then stop: nothing moves again until a resize or a drag.
@@ -495,22 +498,22 @@ export function PopupInline() {
   return (
     <section aria-label="Popup, live" className="max-w-[430px]">
       <p className="mb-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-foreground/65">
-        Live demo · sample shop, not real sales
+        Live demo · sample data
       </p>
-      <div
-        ref={host}
-        role="img"
-        aria-label={`Popup's home screen ${web ? "on the web" : "on iPhone"}, showing a sample shop`}
-        className="relative h-[clamp(440px,66dvh,620px)] w-full overflow-hidden rounded-[22px] bg-[#fff6e9] shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_10px_28px_-12px_rgba(0,0,0,0.35)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      />
-      <div className="mt-3 flex flex-col items-stretch gap-2.5">
+      <div className="mb-3 flex flex-col gap-2">
         <Switch web={web} onChange={change} />
-        <p aria-live="polite" className="min-h-[2.6em] text-[13px] leading-snug text-foreground/65">
-          {web
-            ? "Popup's web dashboard. Swipe across it. I built this, the iPhone app and the backend under both."
-            : "Popup's iPhone app, with a sample shop. Switch to Web and the same screen opens out."}
+        <p aria-live="polite" className="text-[13px] leading-snug text-foreground/75">
+          {web ? "Swipe sideways to see the full dashboard." : "Same shop, two views. Choose Web to see it widen."}
         </p>
       </div>
+      <div
+        ref={host}
+        data-popup-preview=""
+        role={web ? "region" : "img"}
+        tabIndex={web ? 0 : undefined}
+        aria-label={web ? "Popup web dashboard, sample shop. Scroll horizontally for the full view." : "Popup’s iPhone home screen, showing a sample shop"}
+        className="relative h-[clamp(380px,66dvh,620px)] w-full overflow-hidden rounded-[22px] bg-[#fff6e9] shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_10px_28px_-12px_rgba(0,0,0,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2"
+      />
     </section>
   );
 }

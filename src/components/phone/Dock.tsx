@@ -8,17 +8,17 @@ import { track } from "../../lib/analytics";
 import { asset } from "../../lib/asset";
 import { WORK } from "../../content/apps";
 
-export function SearchPill({ onPress, hidden }: { onPress: () => void; hidden: boolean }) {
+export function SearchPill({ onPress, hidden, framed, inline = false }: { onPress: () => void; hidden: boolean; framed: boolean; inline?: boolean }) {
   return (
     <motion.button
       type="button"
       // Centred with left, not a translate: the shared-layout morph owns transform.
-      layoutId="spotlight-field"
+      layoutId={inline ? undefined : "spotlight-field"}
       onClick={onPress}
       aria-label="Search (⌘K)"
       style={{ borderRadius: 999, opacity: hidden ? 0 : 1 }}
       whileTap={{ scale: 0.94 }}
-      className={`absolute bottom-[141px] left-[calc(50%-39px)] z-10 flex h-[28.5px] w-[78px] cursor-pointer items-center justify-center gap-[5px] text-[15px] text-white ${GLASS} ${GLASS_EDGE}`}
+      className={`${inline ? "mx-auto mb-2 mt-1 hidden min-h-11 w-[100px] shrink-0 [@media(max-height:540px)]:flex" : `absolute bottom-[141px] left-[calc(50%-39px)] z-10 flex h-[28.5px] w-[78px] ${framed ? "" : "[@media(max-height:620px)]:bottom-[125px] [@media(max-height:540px)]:hidden"}`} cursor-pointer items-center justify-center gap-[5px] text-[15px] text-white ${GLASS} ${GLASS_EDGE}`}
     >
       <SearchGlyph />
       Search
@@ -68,7 +68,7 @@ export function Dock({
       smoothing={SHAPE.dock.smoothing}
       rim
       glass={GLASS}
-      className={`absolute inset-x-[17px] z-10 flex h-[101.5px] items-center justify-center gap-[23.7px] transition-[opacity,transform] duration-300 ${hidden ? "pointer-events-none translate-y-[20px] opacity-0" : ""} ${framed ? "bottom-[18px]" : "bottom-[max(18px,env(safe-area-inset-bottom))]"}`}
+      className={`absolute inset-x-[17px] z-10 flex h-[101.5px] items-center justify-center gap-[23.7px] transition-[opacity,transform] duration-300 ${hidden ? "pointer-events-none translate-y-[20px] opacity-0" : ""} ${framed ? "bottom-[18px]" : "bottom-[max(18px,env(safe-area-inset-bottom))] mx-auto max-w-[390px] [@media(max-height:540px)]:h-[76px] [@media(max-height:540px)]:bottom-[max(8px,env(safe-area-inset-bottom))]"}`}
     >
       <DockLink
         href={`mailto:${SITE.email}`}
