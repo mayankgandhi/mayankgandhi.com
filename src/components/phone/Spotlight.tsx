@@ -170,7 +170,7 @@ export function Spotlight({ onClose, onOpenEntry }: { onClose: () => void; onOpe
       className="absolute inset-0 z-40 flex flex-col"
       // Fades on the way out only: fading in through an ancestor's opacity would hold back the
       // frost below until the end (a flicker), so the frost animates its own blur instead.
-      exit={{ opacity: 0, transition: { duration: 0.2 } }}
+      exit={{ opacity: 0, pointerEvents: "none", transition: { duration: 0.2, pointerEvents: { duration: 0 } } }}
       onKeyDown={onKeyDown}
     >
       {/* The home screen, frosted. */}
@@ -182,7 +182,7 @@ export function Spotlight({ onClose, onOpenEntry }: { onClose: () => void; onOpe
         onClick={onClose}
       />
 
-      <div className="relative flex-1 overflow-y-auto px-[16px] pb-[16px] pt-[64px] text-white [scrollbar-width:none]">
+      <div className="relative flex-1 overflow-y-auto px-[16px] pb-[16px] pt-[64px] text-white [@media(max-height:540px)]:pt-4 [scrollbar-width:none]">
         {!query.trim() ? (
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }}>
             <Heading>Siri Suggestions</Heading>
@@ -198,7 +198,7 @@ export function Spotlight({ onClose, onOpenEntry }: { onClose: () => void; onOpe
                     <IconArt entry={e} size={56} round={e.id === "about"} />
                   </span>
                   <span className="max-w-[72px] truncate text-[12px] font-medium">
-                    {e.id === "about" ? "Jon" : e.name}
+                    {e.id === "about" ? SITE.firstName : e.name}
                   </span>
                 </button>
               ))}
@@ -244,7 +244,7 @@ export function Spotlight({ onClose, onOpenEntry }: { onClose: () => void; onOpe
       </div>
 
       {/* The Search pill grows into this field (shared layoutId). */}
-      <div className="relative flex items-center gap-[10px] px-[16px] pb-[34px] pt-[8px]">
+      <div className="relative flex items-center gap-[10px] px-[16px] pb-[max(16px,env(safe-area-inset-bottom))] pt-[8px] sm:pb-[34px]">
         <motion.label
           layoutId="spotlight-field"
           style={{ borderRadius: 999 }}
@@ -258,6 +258,8 @@ export function Spotlight({ onClose, onOpenEntry }: { onClose: () => void; onOpe
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search"
+            enterKeyHint="search"
+            autoComplete="off"
             aria-label="Search this phone"
             className="min-w-0 flex-1 bg-transparent text-[17px] tracking-[-0.4px] text-white placeholder:text-white/60 focus:outline-none"
           />

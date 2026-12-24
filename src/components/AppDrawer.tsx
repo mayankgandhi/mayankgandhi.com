@@ -53,11 +53,11 @@ export function AppDrawer({
   return (
     <Drawer.Root direction="right" open={open && !!entry} onOpenChange={onOpenChange} shouldScaleBackground>
       <Drawer.Portal>
-        <Drawer.Overlay className="fixed inset-0 z-40 bg-black/40" />
+        <Drawer.Overlay className="fixed inset-0 z-40 bg-black/40 motion-reduce:!animate-none motion-reduce:!transition-none" />
         <Drawer.Content
           data-theme={scheme}
           aria-describedby={undefined}
-          className="fixed bottom-2 right-2 top-2 z-50 flex w-[min(560px,calc(100vw-16px))] flex-col overflow-hidden rounded-[28px] text-foreground shadow-[-12px_0_48px_rgba(0,0,0,0.22)] outline-none"
+          className="fixed bottom-2 right-2 top-2 z-50 flex w-[min(560px,calc(100vw-16px))] flex-col overflow-hidden rounded-[28px] text-foreground shadow-[-12px_0_48px_rgba(0,0,0,0.22)] outline-none motion-reduce:!animate-none motion-reduce:!transition-none"
           style={{ background }}
         >
           {entry && (
@@ -84,7 +84,9 @@ export function AppDrawer({
                     {!scrolled && entry.tagline && <p className="truncate text-[14px] text-foreground/65">{entry.tagline}</p>}
                   </div>
                 </div>
-                <CloseX onPress={() => onOpenChange(false)} />
+                <span data-vaul-no-drag className="shrink-0">
+                  <CloseX onPress={() => onOpenChange(false)} />
+                </span>
               </header>
               <div
                 className="min-h-0 flex-1 overflow-y-auto px-7 pb-10 text-[15px] leading-[1.6]"
